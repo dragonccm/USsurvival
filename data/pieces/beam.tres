@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"beam"
+display_name = "Xà ngang"
+description = "Gác giữa hai cột hoặc nhô ra khỏi tường, truyền lực đi xa."
+category = 2
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"beam"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0)
+contact_at = Vector3(0, -0.13, 0)
+contact_size = Vector3(2, 0.24, 0.23)
+boxes = PackedVector3Array(0, -0.13, 0, 2, 0.24, 0.23)
+loss_up = 8.0
+loss_side = 10.0

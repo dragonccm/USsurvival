@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fiber"
+display_name = "Sợi cây"
+description = "Tước từ cỏ cao và thân cây khô. Bện lại thì níu được cả con thuyền."
+icon = &"fiber"
+color = Color(0.62, 0.74, 0.34, 1)
+quest = false

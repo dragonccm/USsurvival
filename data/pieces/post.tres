@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"post"
+display_name = "Cột chạm"
+description = "Cột gỗ sồi khắc rune. Đỡ được cao hơn và xa hơn tường."
+category = 2
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"post"
+snaps = PackedVector3Array(0, 0, 0, 0, 2.4, 0)
+contact_at = Vector3(0, 1.2, 0)
+contact_size = Vector3(0.28, 2.4, 0.28)
+boxes = PackedVector3Array(0, 1.2, 0, 0.3, 2.4, 0.3)
+loss_up = 5.0
+loss_side = 20.0

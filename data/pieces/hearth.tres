@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hearth"
+display_name = "Bếp lửa"
+description = "Lửa sưởi ấm, hong khô áo và xua xác sống. Phải có mái che, kẻo mưa dập tắt."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"stone": 5, &"wood": 2})
+model = &""
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.22, 0)
+contact_size = Vector3(1.5, 0.4, 1.5)
+boxes = PackedVector3Array(0, 0.24, 0, 1.3, 0.48, 1.3)
+loss_up = 4.0
+loss_side = 30.0
+bears = false

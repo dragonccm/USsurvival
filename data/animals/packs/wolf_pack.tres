@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDef" format=3]
+
+[ext_resource type="Script" path="res://src/wildlife/pack_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wolf_pack"
+members = Dictionary[StringName, Vector2i]({&"wolf": Vector2i(2, 3)})
+count = 7
+biomes = Vector3(0.05, 1, 0.8)
+spacing = 95.0
+min_from_start = 95.0
+home_range = 38.0
+return_days = 1.5
+night_hunter = true

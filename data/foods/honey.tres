@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"honey"
+display_name = "Mật ong rừng"
+description = "Ngọt đến tận đầu ngón tay. Chạy cả ngày không biết mỏi."
+icon = &"honey"
+tint = Color(0.93, 0.7, 0.26, 1)
+max_health = 10.0
+max_stamina = 45.0
+stamina_regen = 3.0
+duration = 720.0

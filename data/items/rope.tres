@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rope"
+display_name = "Dây thừng"
+description = "Ba tao bện chặt. Đầu dây kia là số phận."
+icon = &"rope"
+color = Color(0.84, 0.7, 0.44, 1)
+quest = false

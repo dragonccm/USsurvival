@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cmbvrbxy18ij"]
+
+[ext_resource type="PackedScene" uid="uid://dhw6sbtvl50dc" path="res://objects/checkpoint_flag/Flag.glb" id="1_2jqgs"]
+[ext_resource type="Shader" uid="uid://crdgtghuedpgu" path="res://materials/flag.tres" id="2_sanjr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1o7s2"]
+render_priority = 0
+shader = ExtResource("2_sanjr")
+shader_parameter/ColorParameter = Color(1.768647, 1.280579, 0.521361, 1)
+
+[node name="Flag" unique_id=667284232 instance=ExtResource("1_2jqgs")]
+
+[node name="Cylinder" parent="." index="0" unique_id=1838972135]
+surface_material_override/0 = SubResource("ShaderMaterial_1o7s2")

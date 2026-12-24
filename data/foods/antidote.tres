@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/antivenom.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"antidote"
+display_name = "Thuốc giải độc"
+description = "Lấy độc trị độc, thêm chút mật cho dễ nuốt."
+icon = &"antidote"
+tint = Color(0.56, 0.92, 0.3, 1)
+effect = ExtResource("2")
+potion = true
+duration = 240.0
+cures = Array[StringName]([&"poisoned", &"venom"])
+heal = 5.0

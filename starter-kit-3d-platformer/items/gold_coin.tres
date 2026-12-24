@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://c8c7cxf8062ei"]
+
+[ext_resource type="Script" uid="uid://664wl2rdl238" path="res://scripts/item_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://cd7oyc56ehkx1" path="res://sprites/coin.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+item_id = &"gold_coin"
+display_name = "Coin"
+description = "A coin collected during your travels."
+icon = ExtResource("2_icon")

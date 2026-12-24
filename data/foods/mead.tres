@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mead"
+display_name = "Rượu mật ong"
+description = "Thứ rượu của thi sĩ. Aether chảy trong từng ngụm."
+icon = &"mead"
+tint = Color(0.85, 0.6, 0.35, 1)
+max_stamina = 5.0
+max_aether = 40.0
+aether_regen = 1.2
+duration = 720.0

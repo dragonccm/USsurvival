@@ -1,0 +1,25 @@
+[gd_resource type="VisualShader" format=3 uid="uid://crdgtghuedpgu"]
+
+[ext_resource type="Texture2D" uid="uid://d2xvpyrbw8mot" path="res://objects/checkpoint_flag/Flag_rough.jpg" id="1_kuxpf"]
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_668nl"]
+texture = ExtResource("1_kuxpf")
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_r64pd"]
+parameter_name = "ColorParameter"
+default_value_enabled = true
+default_value = Color(1.7686467, 1.2805786, 0.52136123, 1)
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_fqj1i"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[resource]
+nodes/fragment/3/node = SubResource("VisualShaderNodeTexture_668nl")
+nodes/fragment/3/position = Vector2(-272, 160)
+nodes/fragment/4/node = SubResource("VisualShaderNodeColorParameter_r64pd")
+nodes/fragment/4/position = Vector2(-352, 512)
+nodes/fragment/5/node = SubResource("VisualShaderNodeVectorOp_fqj1i")
+nodes/fragment/5/position = Vector2(112, 272)
+nodes/fragment/connections = PackedInt32Array(3, 0, 5, 0, 4, 0, 5, 1, 5, 0, 0, 0)

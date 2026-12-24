@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"reindeer"
+display_name = "Tuần lộc"
+model_path = "res://assets/models/animal_reindeer.glb"
+faction = &"wildlife"
+max_health = 95.0
+body_radius = 0.42
+body_height = 1.35
+walk_speed = 1.2
+run_speed = 9.0
+turn_speed = 5.0
+drops = Dictionary[StringName, float]({&"meat": 2.2, &"hide": 1.1})
+flinch_threshold = 24.0
+stagger_limit = 55.0
+stagger_time = 1.2
+bar_height = 1.95
+temper = "herd"
+alert_walk = 12.0
+alert_run = 29.0
+leaps = true
+body_length = 1.5

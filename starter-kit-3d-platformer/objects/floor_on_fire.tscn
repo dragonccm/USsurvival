@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://blbw8hogpqnfq"]
+
+[ext_resource type="Shader" uid="uid://i38iqxx500x3" path="res://OBJ/Throwables/fire_grenade.tres" id="1_tfvkd"]
+[ext_resource type="Material" uid="uid://byad12f5cev3v" path="res://Vefects/Free Fire VFX/Materials/M_VFX_Fire_01.tres" id="2_tfvkd"]
+[ext_resource type="Texture2D" uid="uid://g7td1f2h3dxx" path="res://Vefects/Free Fire VFX/Textures/T_VFX_Noise_07.tga" id="3_giqyb"]
+[ext_resource type="Script" path="res://objects/floor_on_fire.gd" id="4_damage"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ne14d"]
+render_priority = 0
+shader = ExtResource("1_tfvkd")
+shader_parameter/MainTexSpeed = Vector2(0, 0)
+shader_parameter/MainTexPower = 1.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_dqdoe"]
+material = SubResource("ShaderMaterial_ne14d")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_q2ckx"]
+render_priority = 0
+shader = ExtResource("1_tfvkd")
+shader_parameter/MainTexSpeed = Vector2(0.3, 0)
+shader_parameter/Main_Tex = ExtResource("3_giqyb")
+shader_parameter/MainTexPower = 2.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_dqdoe"]
+gravity = Vector3(0, 0, 0)
+color = Color(0.88250715, 0.43476725, 1.92523e-07, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_66010"]
+top_radius = 5.0
+bottom_radius = 5.0
+height = 0.01
+
+[node name="FloorOnFire" type="Node3D" unique_id=126726112]
+script = ExtResource("4_damage")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=307288262]
+transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 10, 1.1806386, 0.7285621, -0.27331972)
+instance_shader_parameters/vfx_particle_size_limits = Vector2(0, 50)
+instance_shader_parameters/vfx_tiles = Vector2i(1, 1)
+mesh = SubResource("PlaneMesh_dqdoe")
+surface_material_override/0 = ExtResource("2_tfvkd")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=523364580]
+transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 10, -1.2572253, 0.7285621, 2.1845522)
+instance_shader_parameters/vfx_particle_size_limits = Vector2(0, 50)
+instance_shader_parameters/vfx_tiles = Vector2i(1, 1)
+mesh = SubResource("PlaneMesh_dqdoe")
+surface_material_override/0 = ExtResource("2_tfvkd")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="." unique_id=829501735]
+transform = Transform3D(10, 0, 0, 0, 2, 0, 0, 0, 10, 2.468727, 0.7285621, 3.1555123)
+instance_shader_parameters/vfx_particle_size_limits = Vector2(0, 50)
+instance_shader_parameters/vfx_tiles = Vector2i(1, 1)
+mesh = SubResource("PlaneMesh_dqdoe")
+surface_material_override/0 = ExtResource("2_tfvkd")
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=728398840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45150805, 0, 0.5212312)
+material_override = SubResource("ShaderMaterial_q2ckx")
+process_material = SubResource("ParticleProcessMaterial_dqdoe")
+draw_pass_1 = SubResource("CylinderMesh_66010")

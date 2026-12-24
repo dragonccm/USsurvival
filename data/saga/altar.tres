@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"altar"
+chapter = "Khúc thứ sáu"
+title = "Kẻ canh mùa đông"
+verse = "Hrímnir thức từ trước khi có mặt trời.
+Đặt ba rune lên băng, và gã sẽ đứng dậy."
+task = "Ăn no ba món, tới tế đàn băng và đặt rune"
+whisper = "Bụng đói thì đừng gõ cửa nhà khổng lồ.
+Gã giơ tay thì lăn đi, gã quỳ xuống thì hãy chém."
+gift = "Đã học phép Fimbulvetr, bấm F"
+needs = Dictionary[StringName, int]({&"giant": 1})

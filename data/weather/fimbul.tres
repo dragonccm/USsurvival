@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeatherDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weather_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fimbul"
+display_name = "Bóng mùa đông"
+cloud_cover = 0.42
+sun_multiplier = 0.24
+fog_density = 0.005
+fog_tint = Color(0.60, 0.82, 1.12, 1)
+wind_strength = 0.55
+rain = 0.0
+snow = 0.25
+wetness = 0.0
+lightning = 0.0
+aurora = 1.0
+dusk = 0.8
+weight = 0.0

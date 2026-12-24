@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rest"
+chapter = "Khúc thứ tư"
+title = "Lửa của chính mình"
+verse = "Lửa là bạn quý nhất
+của kẻ từ giá rét trở về."
+task = "Ngồi nghỉ bên bếp lửa, dưới mái nhà bạn"
+whisper = "Ngồi xuống đi. Kẻ biết nghỉ mới sống tới mùa xuân."
+gift = ""
+needs = Dictionary[StringName, int]({&"rest": 6})

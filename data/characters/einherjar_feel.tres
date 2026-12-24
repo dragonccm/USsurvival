@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CombatFeel" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/player/combat_feel.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+combo_grace = 0.4
+swing_move_factor = 0.35
+lunge_speed = 2.4
+lunge_time = 0.16
+hit_stop = 0.07
+hit_shake = 0.22
+block_move_factor = 0.45
+parry_rearm = 0.45
+guard_break_time = 1.3
+stagger_limit = 60.0
+stagger_decay = 14.0
+stagger_time = 0.95
+hurt_shake = 0.4
+cast_move_factor = 0.5

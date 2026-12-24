@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MusicMood" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_mood.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"boss"
+tracks = Array[StringName]([&"thundershade"])
+fight = true
+eager = true
+fade = 1.5
+gap = Vector2(0, 0)
+trim_db = 1.5

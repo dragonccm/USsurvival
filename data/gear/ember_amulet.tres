@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/gear_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_amulet"
+slot = &"neck"
+modifiers = Dictionary[StringName, float]({&"resist_fire": 0.6, &"health_regen": 1.5})
+shorten = Dictionary[StringName, float]({&"chilled": 0.5})
+max_health = 0.0
+max_stamina = 0.0
+warmth = 0.4

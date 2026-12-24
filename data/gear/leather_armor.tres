@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/gear_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"leather_armor"
+slot = &"body"
+modifiers = Dictionary[StringName, float]({&"resist_slash": 0.88, &"resist_pierce": 0.88, &"resist_blunt": 0.88, &"stamina_regen": 1.08})
+shorten = Dictionary[StringName, float]({})
+max_health = 10.0
+max_stamina = 0.0
+warmth = 0.2

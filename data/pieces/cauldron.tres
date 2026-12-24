@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cauldron"
+display_name = "Vạc nấu"
+description = "Vạc sắt treo trên giá ba chân. Đặt cạnh bếp đang cháy để nấu món hầm và thuốc."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"stone": 6, &"wood": 3, &"bone": 2})
+model = &"cauldron"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.6, 0)
+contact_size = Vector3(1.15, 1.2, 1.15)
+boxes = PackedVector3Array(0, 0.5, 0, 0.9, 1.0, 0.9)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true

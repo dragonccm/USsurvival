@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gable_steep"
+display_name = "Hồi cao"
+description = "Tam giác bịt đầu hồi. Hai tấm quay lưng vào nhau thành một mặt hồi trọn. Dùng với mái dốc."
+category = 1
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 2})
+model = &"gable_steep"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0, 1, 2.4, 0)
+contact_at = Vector3(0.1, 1.2, 0)
+contact_size = Vector3(1.8, 2.4, 0.18)
+boxes = PackedVector3Array(-0.75, 0.225, 0, 0.5, 0.45, 0.18, -0.25, 0.525, 0, 0.5, 1.05, 0.18, 0.25, 0.825, 0, 0.5, 1.65, 0.18, 0.75, 1.125, 0, 0.5, 2.25, 0.18)
+loss_up = 10.0
+loss_side = 26.0

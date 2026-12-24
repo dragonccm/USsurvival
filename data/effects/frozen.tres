@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"frozen"
+display_name = "Đông Cứng"
+icon = &"frozen"
+harmful = true
+duration = 2.6
+modifiers = Dictionary[StringName, float]({&"move_speed": 0.0})

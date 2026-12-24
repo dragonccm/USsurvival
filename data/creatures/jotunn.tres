@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="JotunnDef" format=3]
+
+[ext_resource type="Script" path="res://src/boss/jotunn_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/boss/jotunn_move.gd" id="2"]
+[ext_resource type="Resource" path="res://data/effects/chilled.tres" id="3"]
+
+[sub_resource type="Resource" id="slam"]
+script = ExtResource("2")
+id = &"slam"
+clip = &"slam"
+hit_time = 1.2
+lock = 0.38
+weight = 1.2
+from_phase = 1
+distance = Vector2(0, 5.4)
+cooldown = 2.5
+rest = 1.15
+damage = Dictionary[StringName, float]({&"blunt": 24.0})
+radius = 2.5
+stagger = 45.0
+knockback = 9.0
+can_parry = false
+
+[sub_resource type="Resource" id="sweep"]
+script = ExtResource("2")
+id = &"sweep"
+clip = &"sweep"
+hit_time = 1.0
+lock = 0.3
+weight = 1.1
+from_phase = 1
+distance = Vector2(0, 5.2)
+cooldown = 3.0
+rest = 0.95
+damage = Dictionary[StringName, float]({&"blunt": 18.0})
+radius = 5.0
+stagger = 34.0
+knockback = 10.0
+can_parry = true
+
+[sub_resource type="Resource" id="stomp"]
+script = ExtResource("2")
+id = &"stomp"
+clip = &"stomp"
+hit_time = 0.9
+lock = 0.4
+weight = 0.9
+from_phase = 1
+distance = Vector2(0, 8)
+cooldown = 6.0
+rest = 1.0
+damage = Dictionary[StringName, float]({&"blunt": 8.0, &"frost": 6.0})
+radius = 2.4
+stagger = 30.0
+knockback = 6.0
+can_parry = false
+
+[sub_resource type="Resource" id="throw"]
+script = ExtResource("2")
+id = &"throw"
+clip = &"throw"
+hit_time = 1.5
+lock = 0.1
+weight = 1.6
+from_phase = 1
+distance = Vector2(7, 40)
+cooldown = 4.5
+rest = 0.8
+damage = Dictionary[StringName, float]({&"blunt": 12.0, &"frost": 9.0})
+radius = 2.1
+stagger = 36.0
+knockback = 8.0
+can_parry = false
+
+[sub_resource type="Resource" id="spikes"]
+script = ExtResource("2")
+id = &"spikes"
+clip = &"slam"
+hit_time = 1.2
+lock = 0.45
+weight = 1.3
+from_phase = 2
+distance = Vector2(3, 18)
+cooldown = 7.0
+rest = 1.1
+damage = Dictionary[StringName, float]({&"frost": 8.0, &"pierce": 6.0})
+radius = 0.95
+stagger = 24.0
+knockback = 5.0
+can_parry = false
+status = ExtResource("3")
+
+[sub_resource type="Resource" id="beam"]
+script = ExtResource("2")
+id = &"beam"
+clip = &"beam"
+hit_time = 1.1
+lock = 0.25
+weight = 1.3
+from_phase = 3
+distance = Vector2(3.5, 20)
+cooldown = 13.0
+rest = 1.2
+damage = Dictionary[StringName, float]({&"frost": 4.0})
+radius = 0.75
+stagger = 3.0
+knockback = 1.5
+can_parry = false
+status = ExtResource("3")
+
+[sub_resource type="Resource" id="stars"]
+script = ExtResource("2")
+id = &"stars"
+clip = &"roar"
+hit_time = 0.95
+lock = 0.5
+weight = 1.2
+from_phase = 3
+distance = Vector2(0, 40)
+cooldown = 15.0
+rest = 0.6
+damage = Dictionary[StringName, float]({&"frost": 8.0, &"blunt": 6.0})
+radius = 1.7
+stagger = 22.0
+knockback = 5.0
+can_parry = false
+
+[resource]
+script = ExtResource("1")
+id = &"jotunn"
+display_name = "Hrímnir"
+title = "Hrímnir, Kẻ Gác Mùa Đông"
+model_path = "res://assets/models/jotunn.glb"
+max_health = 2300.0
+resist = Dictionary[StringName, float]({&"fire": 1.6, &"frost": 0.2, &"lightning": 1.0, &"spirit": 1.0, &"poison": 0.3, &"slash": 1.0, &"pierce": 0.8, &"blunt": 1.2})
+body_radius = 1.15
+body_height = 5.2
+stagger_limit = 330.0
+stagger_decay = 5.0
+stagger_time = 4.2
+moves = Array[ExtResource("2")]([SubResource("slam"), SubResource("sweep"), SubResource("stomp"), SubResource("throw"), SubResource("spikes"), SubResource("beam"), SubResource("stars")])

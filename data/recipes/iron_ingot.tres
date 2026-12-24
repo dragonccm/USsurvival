@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_ingot"
+output = &"iron_ingot"
+count = 1
+station = &"forge"
+category = &"materials"
+seconds = 9.0
+cost = Dictionary[StringName, int]({&"iron_ore": 2, &"charcoal": 1})

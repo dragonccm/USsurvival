@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"arrow"
+display_name = "Mũi tên"
+description = "Thân bạch dương, đầu xương, ba cánh lông. Trúng rồi vẫn có thể nhặt lại."
+icon = &"arrow"
+color = Color(0.84, 0.78, 0.62, 1)
+quest = false
+kind = 3

@@ -1,0 +1,93 @@
+[gd_resource type="VisualShader" format=3 uid="uid://c7c5kqe3md30k"]
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_04ef7"]
+default_input_values = [1, Vector2(0, 1), 2, Vector2(0, 0)]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_60ipr"]
+parameter_name = "gradient_slider2"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_y3b5y"]
+operator = 2
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_xq2mi"]
+default_input_values = [0, Quaternion(0, 0, 0, 0), 1, Quaternion(0, 0, 0, 0)]
+op_type = 2
+operator = 2
+
+[sub_resource type="VisualShaderNodeColorParameter" id="VisualShaderNodeColorParameter_sdfcs"]
+parameter_name = "color"
+
+[sub_resource type="Gradient" id="Gradient_wchpg"]
+offsets = PackedFloat32Array(0, 0.34879032, 0.61491936, 0.7197581)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_60ipr"]
+gradient = SubResource("Gradient_wchpg")
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_ob33j"]
+texture = SubResource("GradientTexture1D_60ipr")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_t03ag"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeUVFunc" id="VisualShaderNodeUVFunc_hxqrj"]
+default_input_values = [1, Vector2(1, 0), 2, Vector2(0, 0)]
+
+[sub_resource type="VisualShaderNodeFloatParameter" id="VisualShaderNodeFloatParameter_dnfy5"]
+parameter_name = "gradient_slider"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_lkhv6"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(0.25, 1)]
+op_type = 0
+operator = 2
+
+[sub_resource type="Gradient" id="Gradient_0pyw2"]
+offsets = PackedFloat32Array(0, 0.5225352, 0.7084507)
+colors = PackedColorArray(0, 0, 0, 1, 1, 1, 1, 1, 6.180691e-05, 6.180692e-05, 6.180691e-05, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dqdoe"]
+gradient = SubResource("Gradient_0pyw2")
+fill_from = Vector2(0.005119454, 0.4317406)
+fill_to = Vector2(0.005119454, 0)
+
+[sub_resource type="VisualShaderNodeTexture" id="VisualShaderNodeTexture_vmhnv"]
+texture = SubResource("GradientTexture2D_dqdoe")
+
+[sub_resource type="VisualShaderNodeInput" id="VisualShaderNodeInput_ebipt"]
+input_name = "uv"
+
+[sub_resource type="VisualShaderNodeVectorOp" id="VisualShaderNodeVectorOp_4h6m3"]
+default_input_values = [0, Vector2(0, 0), 1, Vector2(1, 0.25)]
+op_type = 0
+operator = 2
+
+[resource]
+nodes/vertex/0/position = Vector2(432, 192)
+nodes/fragment/0/position = Vector2(624, -208)
+nodes/fragment/2/node = SubResource("VisualShaderNodeTexture_ob33j")
+nodes/fragment/2/position = Vector2(-144, 192)
+nodes/fragment/3/node = SubResource("VisualShaderNodeInput_t03ag")
+nodes/fragment/3/position = Vector2(-1152, 48)
+nodes/fragment/4/node = SubResource("VisualShaderNodeUVFunc_hxqrj")
+nodes/fragment/4/position = Vector2(-480, 160)
+nodes/fragment/5/node = SubResource("VisualShaderNodeFloatParameter_dnfy5")
+nodes/fragment/5/position = Vector2(-1184, 272)
+nodes/fragment/6/node = SubResource("VisualShaderNodeVectorOp_lkhv6")
+nodes/fragment/6/position = Vector2(-704, -48)
+nodes/fragment/7/node = SubResource("VisualShaderNodeTexture_vmhnv")
+nodes/fragment/7/position = Vector2(-288, 784)
+nodes/fragment/8/node = SubResource("VisualShaderNodeInput_ebipt")
+nodes/fragment/8/position = Vector2(-1296, 640)
+nodes/fragment/9/node = SubResource("VisualShaderNodeVectorOp_4h6m3")
+nodes/fragment/9/position = Vector2(-848, 544)
+nodes/fragment/10/node = SubResource("VisualShaderNodeUVFunc_04ef7")
+nodes/fragment/10/position = Vector2(-624, 752)
+nodes/fragment/11/node = SubResource("VisualShaderNodeFloatParameter_60ipr")
+nodes/fragment/11/position = Vector2(-1328, 864)
+nodes/fragment/12/node = SubResource("VisualShaderNodeVectorOp_y3b5y")
+nodes/fragment/12/position = Vector2(32, -144)
+nodes/fragment/13/node = SubResource("VisualShaderNodeVectorOp_xq2mi")
+nodes/fragment/13/position = Vector2(336, -448)
+nodes/fragment/14/node = SubResource("VisualShaderNodeColorParameter_sdfcs")
+nodes/fragment/14/position = Vector2(-176, -464)
+nodes/fragment/connections = PackedInt32Array(5, 0, 4, 2, 4, 0, 2, 0, 3, 0, 6, 0, 6, 0, 4, 0, 11, 0, 10, 2, 10, 0, 7, 0, 8, 0, 9, 0, 9, 0, 10, 0, 2, 0, 12, 0, 7, 0, 12, 1, 12, 0, 13, 1, 14, 0, 13, 0, 13, 0, 0, 0, 12, 0, 0, 1)

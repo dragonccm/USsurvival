@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"meat"
+display_name = "Thịt nướng"
+description = "Miếng thịt xém cạnh trên lửa than. Cho chiến binh da dày xương cứng."
+icon = &"meat"
+tint = Color(0.86, 0.48, 0.3, 1)
+max_health = 40.0
+max_stamina = 10.0
+health_regen = 0.5
+duration = 900.0

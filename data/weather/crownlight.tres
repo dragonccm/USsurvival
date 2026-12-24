@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeatherDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/weather_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crownlight"
+display_name = "Cây thức giấc"
+cloud_cover = 0.12
+sun_multiplier = 0.22
+fog_density = 0.0022
+fog_tint = Color(0.80, 0.92, 1.05, 1)
+wind_strength = 0.35
+rain = 0.0
+snow = 0.0
+wetness = 0.0
+lightning = 0.0
+aurora = 1.0
+dusk = 0.85
+weight = 0.0

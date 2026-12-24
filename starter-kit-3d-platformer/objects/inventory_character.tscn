@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://woifnyc63gaw"]
+
+[ext_resource type="PackedScene" uid="uid://c0e27836xgmhi" path="res://scenes/character.tscn" id="1_character"]
+
+[node name="InventoryCharacter" unique_id=375611203 instance=ExtResource("1_character")]
+
+[node name="backpackAttachment" parent="Armature/GeneralSkeleton" parent_id_path=PackedInt32Array(1145892265) index="2" unique_id=1028466570]
+transform = Transform3D(1, 0, 0, 0, 1, -5.364418e-07, 0, 5.364418e-07, 1, 0, 1.0505, -0.0156000145)
+
+[node name="rocket" parent="Armature/GeneralSkeleton/backpackAttachment" index="0" unique_id=1406652822]
+visible = false
+
+[node name="left_flame" parent="Armature/GeneralSkeleton/backpackAttachment" index="1" unique_id=788679416]
+visible = false

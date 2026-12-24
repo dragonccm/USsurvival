@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_sword"
+display_name = "Kiếm sắt"
+damage = Dictionary[StringName, float]({&"slash": 25.0})
+model = &"tool_iron_sword"
+stagger = 18.0
+knockback = 2.0
+reach = 2.3
+arc_deg = 120.0
+stamina_cost = 9.0
+combo = Array[StringName]([&"attack", &"attack_2", &"attack_3"])
+combo_damage = Array[float]([1.0, 1.1, 1.8])
+hit_time = Array[float]([0.37, 0.34, 0.46])
+chain_time = Array[float]([0.47, 0.45, 0.78])
+fell_power = 0.4
+mine_power = 0.3
+block_power = 26.0

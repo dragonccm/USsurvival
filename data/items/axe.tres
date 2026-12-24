@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"axe"
+display_name = "Rìu râu"
+description = "Lưỡi rìu theo bạn từ Valhalla. Chém địch, đốn cây đều ngọt."
+icon = &"axe"
+color = Color(0.78, 0.82, 0.88, 1)
+quest = false
+kind = 1

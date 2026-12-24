@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"free"
+chapter = "Saga khép lại"
+title = "Cây Thế Giới bừng sáng"
+verse = "Từ nay đêm nào cực quang cũng nhớ tên ngươi.
+Đi đi, einherjar. Hòn đảo này giờ là của ngươi."
+task = ""
+whisper = "Saga của ngươi đã được khắc xong, nhưng rìu ngươi vẫn còn sắc.
+Hãy dựng, hãy săn, hãy sống. Muốn gặp lại Hrímnir, cứ tới bàn băng."
+gift = ""
+needs = Dictionary[StringName, int]({})

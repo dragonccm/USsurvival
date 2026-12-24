@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hare"
+display_name = "Thỏ rừng"
+model_path = "res://assets/models/animal_hare.glb"
+faction = &"wildlife"
+max_health = 12.0
+body_radius = 0.15
+body_height = 0.42
+walk_speed = 0.9
+run_speed = 8.8
+turn_speed = 10.0
+drops = Dictionary[StringName, float]({&"meat": 0.3, &"hide": 0.2})
+flinch_threshold = 5.0
+stagger_limit = 12.0
+stagger_time = 0.5
+bar_height = 0.6
+temper = "fox"
+alert_walk = 10.0
+alert_run = 24.0
+settle_range = 38.0
+stray = 12.0
+graze_time = Vector2(3, 7)
+leaps = true
+body_length = 0.4

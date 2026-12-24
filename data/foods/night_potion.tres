@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/nightsight.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"night_potion"
+display_name = "Thuốc mắt cú"
+description = "Nấm và bụi hồn. Bóng đêm hoá thành hoàng hôn."
+icon = &"night_potion"
+tint = Color(0.5, 0.56, 1.0, 1)
+effect = ExtResource("2")
+potion = true
+duration = 300.0

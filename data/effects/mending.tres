@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mending"
+display_name = "Liền Da"
+icon = &"mending"
+harmful = false
+duration = 8.0
+modifiers = Dictionary[StringName, float]({&"health_regen": 10.0})

@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[sub_resource type="Resource" id="blow"]
+script = ExtResource("2")
+hit_time = 0.62
+recover = 0.75
+stagger = 34
+reach = 1.8
+arc_deg = 80
+lunge = 7.0
+
+[resource]
+script = ExtResource("1")
+id = &"boar"
+display_name = "Heo rừng"
+model_path = "res://assets/models/animal_boar.glb"
+faction = &"wildlife"
+max_health = 120.0
+body_radius = 0.42
+body_height = 1.1
+walk_speed = 1.0
+run_speed = 8.6
+turn_speed = 5.2
+damage = Dictionary[StringName, float]({&"blunt": 18.0})
+attack_range = 2.4
+attack_cooldown = 1.0
+hit_time = 0.62
+knockback = 8.0
+drops = Dictionary[StringName, float]({&"meat": 2.2, &"hide": 1.2, &"venom_gland": 0.3})
+flinch_threshold = 34.0
+stagger_limit = 62.0
+stagger_time = 1.5
+bar_height = 1.55
+temper = "bull"
+stray = 8.0
+graze_time = Vector2(8, 18)
+body_length = 1.15
+attacks = Array[ExtResource("2")]([SubResource("blow")])

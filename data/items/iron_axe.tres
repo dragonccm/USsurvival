@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_axe"
+display_name = "Rìu sắt"
+description = "Sắt rèn cắn sâu gấp rưỡi. Cây lớn đổ sau vài nhát."
+icon = &"iron_axe"
+color = Color(0.62, 0.74, 0.92, 1)
+quest = false
+kind = 1

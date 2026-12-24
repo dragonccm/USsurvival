@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicTrack" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_track.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lunaris"
+title = "Lunaris"
+path = "res://assets/music/lunaris.ogg"
+length = 247.0
+loudness = -23.6
+peak = -4.4

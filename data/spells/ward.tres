@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="SpellDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/spell_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ward"
+display_name = "Khiên Cổ Ngữ"
+description = "Vòng chữ rune cổ che chở bạn và đồng đội đứng gần, hấp thụ sát thương cho tới khi vỡ."
+school = "hộ mệnh"
+behavior = &"ward"
+icon = &"ward"
+color = Color(0.36, 0.78, 1, 1)
+aether_cost = 20.0
+cooldown = 14.0
+cast_time = 0.5
+power = 40.0
+reach = 6.0
+duration = 12.0

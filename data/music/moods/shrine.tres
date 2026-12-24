@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MusicMood" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_mood.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shrine"
+tracks = Array[StringName]([&"skystone"])
+fight = false
+eager = true
+fade = 5.0
+gap = Vector2(25, 50)
+trim_db = 0.0

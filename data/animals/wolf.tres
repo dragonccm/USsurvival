@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[sub_resource type="Resource" id="blow"]
+script = ExtResource("2")
+hit_time = 0.62
+recover = 0.6
+stagger = 16.0
+reach = 1.7
+arc_deg = 95.0
+lunge = 8.5
+
+[resource]
+script = ExtResource("1")
+id = &"wolf"
+display_name = "Sói rừng"
+model_path = "res://assets/models/animal_wolf.glb"
+faction = &"wolves"
+max_health = 52.0
+body_radius = 0.36
+body_height = 1.0
+walk_speed = 1.5
+run_speed = 8.4
+turn_speed = 8.0
+sight_range = 32.0
+damage = Dictionary[StringName, float]({&"slash": 13.0})
+attack_range = 3.6
+attack_cooldown = 3.2
+hit_time = 0.62
+knockback = 2.0
+drops = Dictionary[StringName, float]({&"meat": 0.8, &"hide": 0.7})
+flinch_threshold = 16.0
+stagger_limit = 42.0
+stagger_time = 2.0
+bar_height = 1.4
+temper = "wolf"
+alert_walk = 14.0
+alert_run = 28.0
+stray = 7.0
+graze_time = Vector2(6, 14)
+body_length = 1.2
+day_glow = 0.4
+night_glow = 2.2
+attacks = Array[ExtResource("2")]([SubResource("blow")])

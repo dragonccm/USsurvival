@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"camel"
+display_name = "Lạc đà"
+model_path = "res://assets/models/animal_camel.glb"
+faction = &"wildlife"
+max_health = 160.0
+body_radius = 0.55
+body_height = 2.0
+walk_speed = 0.95
+run_speed = 7.8
+turn_speed = 4.0
+drops = Dictionary[StringName, float]({&"meat": 3.2, &"hide": 1.8})
+flinch_threshold = 45.0
+stagger_limit = 80.0
+stagger_time = 1.8
+bar_height = 2.6
+temper = "herd"
+alert_walk = 11.0
+alert_run = 25.0
+graze_time = Vector2(8, 16)
+body_length = 2.1

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"spear"
+display_name = "Giáo săn"
+damage = Dictionary[StringName, float]({&"pierce": 22.0})
+model = &"tool_spear"
+stagger = 16.0
+knockback = 2.0
+reach = 3.1
+arc_deg = 46.0
+stamina_cost = 9.0
+combo = Array[StringName]([&"thrust", &"thrust_2"])
+combo_damage = Array[float]([1.0, 1.35])
+hit_time = Array[float]([0.26, 0.3])
+chain_time = Array[float]([0.46, 0.62])
+fell_power = 0.25
+mine_power = 0.25
+block_power = 18.0

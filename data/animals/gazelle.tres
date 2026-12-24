@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"gazelle"
+display_name = "Linh dương"
+model_path = "res://assets/models/animal_gazelle.glb"
+faction = &"wildlife"
+max_health = 46.0
+body_radius = 0.32
+body_height = 1.2
+walk_speed = 1.2
+run_speed = 11.2
+turn_speed = 7.0
+drops = Dictionary[StringName, float]({&"meat": 1.5, &"hide": 0.8})
+flinch_threshold = 14.0
+stagger_limit = 34.0
+stagger_time = 1.0
+bar_height = 1.75
+temper = "herd"
+alert_walk = 12.0
+alert_run = 30.0
+leaps = true
+body_length = 1.2

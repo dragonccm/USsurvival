@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"berries"
+display_name = "Quả rừng"
+description = "Chua ngọt, nhuộm tím đầu ngón tay."
+icon = &"berries"
+tint = Color(0.62, 0.24, 0.62, 1)
+max_stamina = 15.0
+stamina_regen = 1.0
+duration = 300.0

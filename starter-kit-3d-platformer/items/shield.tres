@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://b6cos2c6dffy5"]
+
+[ext_resource type="Script" uid="uid://664wl2rdl238" path="res://scripts/item_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://gfw0dk1kbmew" path="res://icons/shield.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+item_id = &"shield"
+display_name = "Shield"
+description = "A shield. Equip it to block regular enemy attacks."
+icon = ExtResource("2_icon")
+rarity = "uncommon"
+category = "ability"
+ability_id = &"shield"
+stackable = false
+equipment_slots = 1

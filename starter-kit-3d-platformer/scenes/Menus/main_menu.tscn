@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://clq4ccrrbqmom"]
+
+[ext_resource type="PackedScene" uid="uid://byvydukidk6i2" path="res://addons/maaacks_menus_template/examples/scenes/menus/main_menu/main_menu.tscn" id="1_menu"]
+[ext_resource type="Theme" uid="uid://ik24e6021qkx" path="res://ui_pack/cozy_menu_theme.tres" id="2_theme"]
+[ext_resource type="Script" uid="uid://dp26b1ocbb5gu" path="res://scripts/main_menu.gd" id="3_menu_script"]
+
+[node name="MainMenu" unique_id=26979511 instance=ExtResource("1_menu")]
+theme = ExtResource("2_theme")
+script = ExtResource("3_menu_script")
+game_scene_path = "res://scenes/main.tscn"
+
+[node name="Background" type="ColorRect" parent="." index="0" unique_id=1007242411]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.12, 0.075, 0.055, 1)
+
+[node name="BackgroundMusicPlayer" parent="." index="1" unique_id=1141822549]
+bus = &"Master"
+
+[node name="TitleLabel" parent="MenuContainer/TitleMargin/TitleContainer" parent_id_path=PackedInt32Array(556427956) index="0" unique_id=359406872]
+theme_override_colors/font_color = Color(1, 0.86, 0.65, 1)
+text = "Soulslike Game Template"
+
+[node name="SubTitleLabel" parent="MenuContainer/SubTitleMargin/SubTitleContainer" parent_id_path=PackedInt32Array(930520368) index="0" unique_id=1037003361]
+theme_override_colors/font_color = Color(0.96, 0.86, 0.75, 1)
+text = "Complete Action RPG Project"
+
+[node name="MenuButtonsBoxContainer" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer" parent_id_path=PackedInt32Array(116448484) index="0" unique_id=2017477786]
+offset_left = -112.0
+offset_top = -130.0
+offset_right = 112.0
+offset_bottom = 130.0
+
+[node name="NewGameButton2" type="Button" parent="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer" index="1" unique_id=209925534]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load Game"
+
+[node name="VersionLabel" parent="VersionMargin/VersionContainer" parent_id_path=PackedInt32Array(1603969262) index="0" unique_id=793266470]
+theme_override_colors/font_color = Color(0.81, 0.69, 0.58, 1)
+
+[connection signal="pressed" from="MenuContainer/MenuButtonsMargin/MenuButtonsContainer/MenuButtonsBoxContainer/NewGameButton2" to="." method="_on_load_game_button_pressed"]

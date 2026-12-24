@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/burning.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"hand_torch"
+display_name = "Đuốc cầm tay"
+damage = Dictionary[StringName, float]({&"blunt": 5.0, &"fire": 8.0})
+model = &"tool_hand_torch"
+status = ExtResource("2")
+stagger = 12.0
+knockback = 1.6
+reach = 2.0
+arc_deg = 100.0
+stamina_cost = 8.0
+combo = Array[StringName]([&"attack", &"attack_2"])
+combo_damage = Array[float]([1.0, 1.1])
+hit_time = Array[float]([0.37, 0.34])
+chain_time = Array[float]([0.52, 0.52])
+job = &"light"
+fell_power = 0.2
+mine_power = 0.2
+block_power = 14.0

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"mushroom"
+display_name = "Nấm linh khí"
+description = "Mọc dưới rễ Yggdrasil, phát sáng khi trăng lên. Đừng ăn lúc bụng đói."
+icon = &"mushroom"
+tint = Color(0.4, 0.78, 0.82, 1)
+max_health = 3.0
+max_aether = 70.0
+aether_regen = 2.4
+duration = 480.0

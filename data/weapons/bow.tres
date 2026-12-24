@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bow"
+display_name = "Cung săn"
+damage = Dictionary[StringName, float]({&"pierce": 34.0})
+model = &"tool_bow"
+stagger = 18.0
+knockback = 2.2
+reach = 1.8
+arc_deg = 80.0
+stamina_cost = 7.0
+combo = Array[StringName]([&"attack"])
+combo_damage = Array[float]([0.3])
+hit_time = Array[float]([0.37])
+chain_time = Array[float]([0.6])
+fell_power = 0.2
+mine_power = 0.2
+block_power = 0.0
+style = 1
+shield = false
+hand_left = true
+ammo = &"arrow"
+draw_time = 0.7
+arrow_speed = 48.0

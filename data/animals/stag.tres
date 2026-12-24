@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"stag"
+display_name = "Hươu Eikthyrnir"
+model_path = "res://assets/models/animal_stag.glb"
+faction = &"wildlife"
+max_health = 110.0
+resist = Dictionary[StringName, float]({&"spirit": 0.6})
+body_radius = 0.46
+body_height = 1.8
+walk_speed = 1.35
+run_speed = 9.8
+turn_speed = 4.8
+drops = Dictionary[StringName, float]({&"meat": 2.6, &"hide": 1.5})
+flinch_threshold = 26.0
+stagger_limit = 70.0
+stagger_time = 1.4
+bar_height = 2.75
+temper = "herd"
+alert_walk = 12.0
+alert_run = 30.0
+leaps = true
+body_length = 1.8
+day_glow = 0.35
+night_glow = 2.6

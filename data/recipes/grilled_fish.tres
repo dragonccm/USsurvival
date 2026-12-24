@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"grilled_fish"
+output = &"grilled_fish"
+count = 1
+station = &"hearth"
+category = &"food"
+seconds = 5.0
+cost = Dictionary[StringName, int]({&"fish_raw": 1})

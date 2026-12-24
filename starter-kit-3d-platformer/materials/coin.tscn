@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cyg4oh8o8ugxt"]
+
+[ext_resource type="PackedScene" uid="uid://dwv5hkg3tmflx" path="res://objects/gold_coin/Coin.glb" id="1_un67p"]
+[ext_resource type="Shader" uid="uid://b08axby0k2s3i" path="res://materials/coin_mat.tres" id="2_tmde0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ws6p5"]
+albedo_color = Color(0.00039445335, 0.00039445335, 0.00039445335, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_axjn1"]
+render_priority = 0
+shader = ExtResource("2_tmde0")
+shader_parameter/color = Color(0.9624401, 0.74465036, 0, 1)
+shader_parameter/metallic = 0.0
+
+[node name="Coin" unique_id=124492208 instance=ExtResource("1_un67p")]
+
+[node name="$" parent="." index="0" unique_id=239424584]
+surface_material_override/0 = SubResource("StandardMaterial3D_ws6p5")
+
+[node name="Cylinder" parent="." index="1" unique_id=1506626368]
+surface_material_override/0 = SubResource("ShaderMaterial_axjn1")

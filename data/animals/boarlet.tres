@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"boarlet"
+display_name = "Heo con"
+model_path = "res://assets/models/animal_boarlet.glb"
+faction = &"wildlife"
+max_health = 22.0
+body_radius = 0.22
+body_height = 0.55
+walk_speed = 1.2
+run_speed = 7.8
+turn_speed = 7.0
+drops = Dictionary[StringName, float]({&"meat": 0.4, &"hide": 0.2})
+flinch_threshold = 10.0
+stagger_limit = 18.0
+stagger_time = 0.7
+bar_height = 0.9
+temper = "herd"
+alert_walk = 10.0
+alert_run = 22.0
+settle_range = 34.0
+stray = 6.0
+graze_time = Vector2(3, 7)
+body_length = 0.6

@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="BiomeDef" load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://src/data/biome_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/data/scatter_def.gd" id="2"]
+
+[sub_resource type="Resource" id="bog_tree"]
+script = ExtResource("2")
+id = &"bog_tree"
+model_path = "res://assets/models/bog_tree.glb"
+per_hectare = 14.0
+min_height = 1.5
+max_height = 110.0
+max_slope_deg = 24.0
+scale_range = Vector2(0.8, 1.3)
+cluster = 0.75
+view_distance = 400.0
+lod_distance = 30.0
+cast_shadow = true
+collision_radius = 0.9
+collision_height = 6.0
+
+[sub_resource type="Resource" id="drowned_birch"]
+script = ExtResource("2")
+id = &"drowned_birch"
+model_path = "res://assets/models/drowned_birch.glb"
+per_hectare = 28.0
+min_height = 1.3
+max_height = 110.0
+max_slope_deg = 28.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.8
+view_distance = 360.0
+lod_distance = 26.0
+cast_shadow = true
+collision_radius = 0.55
+collision_height = 5.0
+
+[sub_resource type="Resource" id="reed"]
+script = ExtResource("2")
+id = &"reed"
+model_path = "res://assets/models/reed_a.glb"
+per_hectare = 2600.0
+min_height = 1.2
+max_height = 6.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.55, 1.2)
+cluster = 0.8
+view_distance = 70.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="cattail"]
+script = ExtResource("2")
+id = &"cattail"
+model_path = "res://assets/models/cattail_a.glb"
+per_hectare = 1500.0
+min_height = 1.2
+max_height = 5.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.6, 1.25)
+cluster = 0.8
+view_distance = 72.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="bogcotton"]
+script = ExtResource("2")
+id = &"bogcotton"
+model_path = "res://assets/models/bogcotton_a.glb"
+per_hectare = 1500.0
+min_height = 1.3
+max_height = 18.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.6, 1.2)
+cluster = 0.7
+view_distance = 66.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="marshlight"]
+script = ExtResource("2")
+id = &"marshlight"
+model_path = "res://assets/models/marshlight_a.glb"
+per_hectare = 650.0
+min_height = 1.3
+max_height = 22.0
+max_slope_deg = 40.0
+scale_range = Vector2(0.7, 1.3)
+cluster = 0.75
+view_distance = 64.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="lily"]
+script = ExtResource("2")
+id = &"lily"
+model_path = "res://assets/models/lily_a.glb"
+per_hectare = 420.0
+min_height = 0.8
+max_height = 4.0
+max_slope_deg = 18.0
+scale_range = Vector2(0.7, 1.2)
+cluster = 0.6
+afloat = true
+view_distance = 70.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="giantcap"]
+script = ExtResource("2")
+id = &"giantcap"
+model_path = "res://assets/models/giantcap_a.glb"
+per_hectare = 70.0
+min_height = 1.3
+max_height = 30.0
+max_slope_deg = 30.0
+scale_range = Vector2(0.6, 1.3)
+cluster = 0.8
+view_distance = 170.0
+lod_distance = 26.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="bogstone"]
+script = ExtResource("2")
+id = &"bogstone"
+model_path = "res://assets/models/bogstone_a.glb"
+per_hectare = 16.0
+min_height = 1.0
+max_height = 110.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.7, 1.8)
+cluster = 0.3
+view_distance = 220.0
+lod_distance = 36.0
+cast_shadow = true
+collision_radius = 0.7
+collision_height = 2.2
+
+[resource]
+script = ExtResource("1")
+id = &"swamp"
+display_name = "Đầm Myrkmýrr"
+ground_color = Color(0.055, 0.095, 0.045, 1)
+ground_color_alt = Color(0.115, 0.14, 0.06, 1)
+rock_color = Color(0.24, 0.25, 0.23, 1)
+shore_color = Color(0.22, 0.2, 0.15, 1)
+scatter = Array[ExtResource("2")]([SubResource("bog_tree"), SubResource("drowned_birch"), SubResource("reed"), SubResource("cattail"), SubResource("bogcotton"), SubResource("marshlight"), SubResource("lily"), SubResource("giantcap"), SubResource("bogstone")])

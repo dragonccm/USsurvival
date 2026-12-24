@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicTrack" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_track.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"falconreach"
+title = "Falconreach"
+path = "res://assets/music/falconreach.ogg"
+length = 375.0
+loudness = -20.9
+peak = -6.1

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://d1bwbfxobj1xo"]
+
+[ext_resource type="Script" uid="uid://664wl2rdl238" path="res://scripts/item_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://dh8iols8kd2ds" path="res://ui_pack/Icons/Icons Default/256px/IconsDefault19_256px.png" id="1_uly1j"]
+
+[resource]
+script = ExtResource("1_script")
+item_id = &"health_potion"
+display_name = "Health Potion"
+description = "Restores player health when used."
+icon = ExtResource("1_uly1j")
+category = "consumable"
+equipment_slots = 4
+healing_amount = 35

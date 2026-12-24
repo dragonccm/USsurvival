@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/spell_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gungnir"
+display_name = "Ngọn Giáo Gungnir"
+description = "Vòng rune hiện trên đất, rồi ngọn giáo không bao giờ trượt của Odin lao xuống từ trời. Sát thương linh hồn và sét rất lớn quanh chỗ cắm."
+school = "nguyên tố"
+behavior = &"gungnir"
+icon = &"gungnir"
+color = Color(1, 0.82, 0.42, 1)
+aether_cost = 28.0
+cooldown = 16.0
+cast_time = 0.7
+damage = Dictionary[StringName, float]({&"spirit": 52.0, &"lightning": 26.0})
+stagger = 80.0
+power = 4.2
+reach = 38.0
+duration = 0.0

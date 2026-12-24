@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"foundation"
+display_name = "Nền đá"
+description = "Sàn gỗ trên kè đá xếp khô, ăn sâu xuống đất. Ngôi nhà nào cũng bắt đầu từ đây."
+category = 0
+place = 0
+cost = Dictionary[StringName, int]({&"wood": 2, &"stone": 3})
+model = &"foundation"
+snaps = PackedVector3Array(-1, 0, -1, 1, 0, -1, -1, 0, 1, 1, 0, 1)
+contact_at = Vector3(0, -1.1, 0)
+contact_size = Vector3(2, 2.24, 2)
+boxes = PackedVector3Array(0, -1.09, 0, 2, 2.22, 2)
+loss_up = 0.0
+loss_side = 20.0
+auto_turn = false

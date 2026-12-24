@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wall_door"
+display_name = "Khung cửa"
+description = "Lối vào, xà trên khắc rune trấn nhà. Lắp thêm cánh cửa vào đây."
+category = 1
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 2})
+model = &"wall_door"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0, -1, 2.4, 0, 1, 2.4, 0)
+contact_at = Vector3(0, 1.2, 0)
+contact_size = Vector3(2, 2.4, 0.2)
+boxes = PackedVector3Array(-0.845, 1.2, 0, 0.41, 2.4, 0.2, 0.845, 1.2, 0, 0.41, 2.4, 0.2, 0, 2.24, 0, 1.4, 0.32, 0.2)
+loss_up = 10.0
+loss_side = 26.0

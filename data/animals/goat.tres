@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"goat"
+display_name = "Dê núi"
+model_path = "res://assets/models/animal_goat.glb"
+faction = &"wildlife"
+max_health = 62.0
+body_radius = 0.34
+body_height = 1.15
+walk_speed = 1.15
+run_speed = 8.2
+turn_speed = 6.0
+drops = Dictionary[StringName, float]({&"meat": 1.4, &"hide": 0.9})
+flinch_threshold = 18.0
+stagger_limit = 42.0
+stagger_time = 1.1
+bar_height = 1.65
+temper = "herd"
+alert_walk = 11.0
+alert_run = 26.0
+leaps = true
+body_length = 1.1

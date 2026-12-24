@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"stairs"
+display_name = "Cầu thang"
+description = "Lên nửa tầng. Hai chiếc nối nhau là tới tầng trên."
+category = 0
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 3})
+model = &"stairs"
+snaps = PackedVector3Array(-1, 0, 1, 1, 0, 1, -1, 1.2, -1, 1, 1.2, -1)
+contact_at = Vector3(0, 0.6, 0)
+contact_size = Vector3(1.8, 0.16, 2.33238)
+contact_pitch = 30.9638
+boxes = PackedVector3Array(0, 0.54, 0, 1.85, 0.14, 2.33238)
+box_pitch = 30.9638
+loss_up = 12.0
+loss_side = 24.0

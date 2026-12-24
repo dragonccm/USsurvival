@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://src/creatures/foe_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[sub_resource type="Resource" id="bite"]
+script = ExtResource("2")
+clip = &"attack"
+hit_time = 0.32
+recover = 0.45
+stagger = 14.0
+reach = 1.7
+arc_deg = 100.0
+lunge = 4.0
+
+[resource]
+script = ExtResource("1")
+id = &"ice_wolf"
+display_name = "Sói Băng"
+model_path = "res://assets/models/ice_wolf.glb"
+faction = &"einherjar"
+max_health = 60.0
+resist = Dictionary[StringName, float]({&"frost": 0.2, &"fire": 1.5, &"slash": 0.85})
+body_radius = 0.36
+body_height = 1.0
+walk_speed = 1.8
+run_speed = 8.6
+turn_speed = 9.0
+sight_range = 16.0
+sight_arc_deg = 240.0
+damage = Dictionary[StringName, float]({&"slash": 9.0, &"frost": 6.0})
+attack_range = 1.6
+attack_cooldown = 0.9
+hit_time = 0.32
+knockback = 1.0
+stagger_limit = 45.0
+stagger_time = 1.4
+attacks = Array[ExtResource("2")]([SubResource("bite")])
+flinch_threshold = 18.0
+memory = 3.0
+spawn_clip = &"howl"
+fades = true
+bar_height = 1.35

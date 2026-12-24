@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/recipe_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"antidote"
+output = &"antidote"
+count = 1
+station = &"cauldron"
+category = &"potions"
+seconds = 8.0
+cost = Dictionary[StringName, int]({&"venom_gland": 1, &"honey": 1})

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soup"
+display_name = "Súp thảo mộc"
+description = "Rễ, lá và lòng kiên nhẫn. Vết thương khép lại nhanh hơn."
+icon = &"soup"
+tint = Color(0.55, 0.68, 0.34, 1)
+max_health = 20.0
+max_stamina = 20.0
+max_aether = 15.0
+health_regen = 2.0
+duration = 720.0

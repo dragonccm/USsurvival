@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_helm"
+display_name = "Mũ sắt"
+description = "Che trán, che mũi, để lại đôi mắt cho kẻ thù nhớ."
+icon = &"iron_helm"
+color = Color(0.7, 0.76, 0.86, 1)
+quest = false
+kind = 2

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"gather"
+chapter = "Khúc thứ hai"
+title = "Rìu và rừng già"
+verse = "Rìu thì ngắn, mùa đông thì dài.
+Rừng cho kẻ biết xin, đá cho kẻ biết chờ."
+task = "Vung rìu chặt cây, đập đá để lấy vật liệu"
+whisper = "Thông cho gỗ, đá tảng cho nền.
+Đông không đứng đợi ai mài rìu."
+gift = ""
+needs = Dictionary[StringName, int]({&"wood": 36, &"stone": 18})

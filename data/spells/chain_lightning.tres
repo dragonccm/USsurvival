@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ChainSpellDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/magic/chain_spell_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+falloff = 0.75
+wet_bonus = 1.35
+aim_assist_deg = 9.0
+id = &"chain_lightning"
+display_name = "Tia Sét Thor"
+description = "Gọi tia sét từ búa Mjölnir, nảy qua những kẻ đứng gần nhau. Kẻ đang ướt đau hơn nhiều."
+school = "nguyên tố"
+behavior = &"chain_lightning"
+icon = &"lightning"
+color = Color(0.38, 0.68, 1, 1)
+aether_cost = 14.0
+cooldown = 1.6
+cast_time = 0.35
+damage = Dictionary[StringName, float]({
+&"lightning": 24.0
+})
+stagger = 26.0
+power = 7.5
+reach = 24.0
+count = 3

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SpellDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/spell_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"summon_wolf"
+display_name = "Sói Băng"
+description = "Linh hồn một con sói của Skadi bước ra từ sương giá và chiến đấu bên bạn. Gọi lại thì con cũ tan đi."
+school = "triệu hồi"
+behavior = &"summon"
+icon = &"wolf"
+color = Color(0.5, 0.86, 1, 1)
+aether_cost = 26.0
+cooldown = 20.0
+cast_time = 0.8
+reach = 2.6
+duration = 60.0
+count = 1
+summon_id = &"ice_wolf"

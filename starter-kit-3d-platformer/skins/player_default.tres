@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerSkin" format=3 uid="uid://cc51q1alphvwj"]
+
+[ext_resource type="Script" uid="uid://d21npkso5o301" path="res://scripts/player_skin.gd" id="1_skin"]
+
+[resource]
+script = ExtResource("1_skin")
+display_name = "Default"

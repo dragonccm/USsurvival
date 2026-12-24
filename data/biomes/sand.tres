@@ -1,0 +1,108 @@
+[gd_resource type="Resource" script_class="BiomeDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/data/biome_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/data/scatter_def.gd" id="2"]
+
+[sub_resource type="Resource" id="stipa"]
+script = ExtResource("2")
+id = &"stipa"
+model_path = "res://assets/models/stipa_a.glb"
+per_hectare = 520.0
+min_height = 2.0
+max_height = 60.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.6, 1.15)
+cluster = 0.75
+view_distance = 80.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="tamarisk"]
+script = ExtResource("2")
+id = &"tamarisk"
+model_path = "res://assets/models/tamarisk_a.glb"
+per_hectare = 10.0
+min_height = 2.5
+max_height = 70.0
+max_slope_deg = 30.0
+scale_range = Vector2(0.6, 1.1)
+cluster = 0.85
+view_distance = 220.0
+lod_distance = 28.0
+cast_shadow = true
+collision_radius = 0.24
+collision_height = 2.4
+
+[sub_resource type="Resource" id="desertbloom"]
+script = ExtResource("2")
+id = &"desertbloom"
+model_path = "res://assets/models/desertbloom_a.glb"
+per_hectare = 90.0
+min_height = 2.1
+max_height = 60.0
+max_slope_deg = 38.0
+scale_range = Vector2(0.6, 1.2)
+cluster = 0.8
+view_distance = 62.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="redrock"]
+script = ExtResource("2")
+id = &"redrock"
+model_path = "res://assets/models/redrock_a.glb"
+per_hectare = 38.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.6, 2.2)
+cluster = 0.25
+view_distance = 230.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.8
+collision_height = 1.0
+
+[sub_resource type="Resource" id="redspire"]
+script = ExtResource("2")
+id = &"redspire"
+model_path = "res://assets/models/redspire_a.glb"
+per_hectare = 5.0
+min_height = 1.5
+max_height = 110.0
+max_slope_deg = 36.0
+scale_range = Vector2(0.65, 1.25)
+cluster = 0.4
+view_distance = 360.0
+lod_distance = 40.0
+cast_shadow = true
+collision_radius = 0.9
+collision_height = 6.0
+
+[sub_resource type="Resource" id="cliff"]
+script = ExtResource("2")
+id = &"cliff"
+model_path = "res://assets/models/cliff_a.glb"
+per_hectare = 55.0
+min_height = 1.0
+max_height = 110.0
+max_slope_deg = 76.0
+min_slope_deg = 30.0
+scale_range = Vector2(0.5, 1.2)
+cluster = 0.3
+facing = 2
+view_distance = 300.0
+lod_distance = 45.0
+cast_shadow = true
+collision_radius = 1.0
+collision_height = 1.7
+
+[resource]
+script = ExtResource("1")
+id = &"sand"
+display_name = "Cồn cát"
+ground_color = Color(0.52, 0.4, 0.24, 1)
+ground_color_alt = Color(0.62, 0.48, 0.29, 1)
+rock_color = Color(0.5, 0.3, 0.22, 1)
+shore_color = Color(0.6, 0.5, 0.34, 1)
+scatter = Array[ExtResource("2")]([SubResource("stipa"), SubResource("tamarisk"), SubResource("desertbloom"), SubResource("redrock"), SubResource("redspire"), SubResource("cliff")])

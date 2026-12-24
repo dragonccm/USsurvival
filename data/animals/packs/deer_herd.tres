@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PackDef" format=3]
+
+[ext_resource type="Script" path="res://src/wildlife/pack_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"deer_herd"
+leader = &"stag"
+members = Dictionary[StringName, Vector2i]({&"stag": Vector2i(1, 1), &"deer": Vector2i(2, 4)})
+count = 10
+biomes = Vector3(1, 0.5, 0.05)
+spacing = 80.0
+greeting_ring = Vector2(48, 85)
+home_range = 26.0

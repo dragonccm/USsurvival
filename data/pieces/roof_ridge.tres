@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"roof_ridge"
+display_name = "Nóc mái"
+description = "Bó rạ cuốn đòn nóc, kẹp gỗ bắt chéo giữ cho gió khỏi lật."
+category = 3
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"roof_ridge"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0)
+contact_at = Vector3(0, 0.02, 0)
+contact_size = Vector3(2, 0.44, 0.4)
+boxes = PackedVector3Array(0, 0.08, 0, 2.4, 0.36, 0.42)
+loss_up = 6.0
+loss_side = 16.0
+is_roof = true

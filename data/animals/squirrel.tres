@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"squirrel"
+display_name = "Sóc đỏ"
+model_path = "res://assets/models/animal_squirrel.glb"
+faction = &"wildlife"
+max_health = 8.0
+body_radius = 0.12
+body_height = 0.36
+walk_speed = 1.0
+run_speed = 7.4
+turn_speed = 11.0
+drops = Dictionary[StringName, float]({&"meat": 0.2, &"hide": 0.15})
+flinch_threshold = 4.0
+stagger_limit = 8.0
+stagger_time = 0.4
+bar_height = 0.55
+temper = "fox"
+alert_walk = 8.0
+alert_run = 18.0
+settle_range = 38.0
+stray = 12.0
+graze_time = Vector2(3, 8)
+body_length = 0.3

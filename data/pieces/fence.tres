@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fence"
+display_name = "Hàng rào"
+description = "Cọc vót nhọn cắm sâu, chạy theo thế đất."
+category = 0
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"fence"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0)
+contact_at = Vector3(0, 0.55, 0)
+contact_size = Vector3(2, 1.1, 0.16)
+boxes = PackedVector3Array(0, 0.4, 0, 2, 1.7, 0.16)
+loss_up = 10.0
+loss_side = 30.0
+bears = false

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeatherDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weather_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fog"
+display_name = "Sương mù"
+cloud_cover = 0.62
+sun_multiplier = 0.38
+fog_density = 0.048
+fog_tint = Color(0.94, 0.95, 1.14, 1)
+wind_strength = 0.14
+rain = 0
+snow = 0
+wetness = 0.35
+lightning = 0
+aurora = 0.1
+weight = 1.6

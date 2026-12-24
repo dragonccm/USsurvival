@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bed"
+display_name = "Giường lông thú"
+description = "Gỗ chạm rune, phủ da cừu và da gấu. Bấm E để nhận làm chỗ thức dậy."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"wood": 4, &"resin": 1})
+model = &"bed"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.35, 0)
+contact_size = Vector3(1.2, 0.66, 2.1)
+boxes = PackedVector3Array(0, 0.26, 0, 1.2, 0.5, 2.05, 0, 0.5, -1, 1.2, 1, 0.12)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true
+comfort_kind = &"furs"
+comfort_points = 3

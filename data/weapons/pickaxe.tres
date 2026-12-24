@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"pickaxe"
+display_name = "Cuốc chim"
+damage = Dictionary[StringName, float]({&"pierce": 15.0})
+model = &"tool_pickaxe"
+stagger = 26.0
+knockback = 2.4
+reach = 2.1
+arc_deg = 90.0
+stamina_cost = 11.0
+combo = Array[StringName]([&"attack", &"attack_2"])
+combo_damage = Array[float]([1.0, 1.15])
+hit_time = Array[float]([0.37, 0.34])
+chain_time = Array[float]([0.58, 0.58])
+job = &"mine"
+fell_power = 0.5
+mine_power = 2.0
+work_clips = Array[StringName]([&"mine", &"mine"])
+block_power = 14.0

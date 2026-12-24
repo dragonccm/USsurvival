@@ -1,0 +1,38 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/world/world.gd" id="1"]
+[ext_resource type="Script" path="res://src/world/chunk_streamer.gd" id="2"]
+[ext_resource type="Script" path="res://src/world/far_island.gd" id="3"]
+[ext_resource type="Script" path="res://src/world/ruins.gd" id="4"]
+[ext_resource type="Script" path="res://src/world/ocean.gd" id="5"]
+[ext_resource type="Script" path="res://src/world/sky_controller.gd" id="6"]
+[ext_resource type="Script" path="res://src/world/precipitation.gd" id="7"]
+[ext_resource type="Script" path="res://src/world/backdrop.gd" id="8"]
+
+[node name="World" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sky" type="Node3D" parent="."]
+script = ExtResource("6")
+
+[node name="Chunks" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("2")
+
+[node name="FarIsland" type="MeshInstance3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("3")
+
+[node name="Backdrop" type="MeshInstance3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("8")
+
+[node name="Ruins" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+script = ExtResource("4")
+
+[node name="Ocean" type="MeshInstance3D" parent="."]
+script = ExtResource("5")
+
+[node name="Precipitation" type="Node3D" parent="."]
+script = ExtResource("7")

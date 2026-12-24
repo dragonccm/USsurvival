@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://bt132qp2c1n1y"]
+
+[ext_resource type="Script" uid="uid://dg1bnom2piqnt" path="res://objects/item_pickup.gd" id="1_script"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pickup"]
+radius = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_pickup"]
+radius = 0.22
+height = 0.44
+
+[node name="ItemPickup" type="Area3D" unique_id=30768929]
+collision_layer = 0
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=443305969]
+shape = SubResource("SphereShape3D_pickup")
+
+[node name="Icon" type="Sprite3D" parent="." unique_id=274125953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+pixel_size = 0.008
+billboard = 1
+
+[node name="Placeholder" type="MeshInstance3D" parent="." unique_id=650850942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+mesh = SubResource("SphereMesh_pickup")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

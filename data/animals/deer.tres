@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"deer"
+display_name = "Nai rừng"
+model_path = "res://assets/models/animal_deer.glb"
+faction = &"wildlife"
+max_health = 38.0
+body_radius = 0.34
+body_height = 1.35
+walk_speed = 1.1
+run_speed = 9.4
+turn_speed = 5.5
+drops = Dictionary[StringName, float]({&"meat": 1.3, &"hide": 0.9})
+flinch_threshold = 14.0
+stagger_limit = 30.0
+stagger_time = 1.0
+bar_height = 1.95
+temper = "herd"
+alert_walk = 11.0
+alert_run = 27.0
+leaps = true
+body_length = 1.3

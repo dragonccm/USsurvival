@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"crown"
+chapter = "Khúc cuối"
+title = "Trái tim và thân cây"
+verse = "Mùa đông đã gục, trái tim nó còn đập trong tay ngươi.
+Hãy mang nó về cho Cây."
+task = "Mang trái tim Jötunn về bia rune trong đền"
+whisper = "Trái tim sương giá tan vào nhựa cây.
+Ta thấy đất trồi lên từ biển lần thứ hai, xanh mãi.
+Ta thấy một mái nhà có lửa. Đó là nhà ngươi."
+gift = ""
+needs = Dictionary[StringName, int]({&"heard": 1})

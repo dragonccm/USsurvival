@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_ingot"
+display_name = "Thỏi sắt"
+description = "Sắt đã qua lửa. Cầm lên là nghe tiếng búa."
+icon = &"iron_ingot"
+color = Color(0.66, 0.72, 0.82, 1)
+quest = false

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bench"
+display_name = "Ghế dài"
+description = "Kê cạnh bàn hoặc bên bếp lửa."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"bench"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.24, 0)
+contact_size = Vector3(1.8, 0.46, 0.4)
+boxes = PackedVector3Array(0, 0.24, 0, 1.8, 0.48, 0.4)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true
+comfort_kind = &"bench"
+comfort_points = 1

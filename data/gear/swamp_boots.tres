@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="GearDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/crafting/gear_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"swamp_boots"
+slot = &"feet"
+modifiers = Dictionary[StringName, float]({&"move_speed": 1.06, &"resist_poison": 0.6})
+shorten = Dictionary[StringName, float]({&"poisoned": 0.5, &"wet": 0.5})
+max_health = 0.0
+max_stamina = 10.0
+warmth = 0.1

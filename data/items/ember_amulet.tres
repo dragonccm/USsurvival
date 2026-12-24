@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"ember_amulet"
+display_name = "Bùa Tàn Lửa"
+description = "Mảnh lửa ngủ trong vòng sắt, ấm mãi trên ngực."
+icon = &"ember_amulet"
+color = Color(1.0, 0.52, 0.18, 1)
+quest = false
+kind = 2

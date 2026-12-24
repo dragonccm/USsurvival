@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "blender": {
+      "command": "/home/dragonccm/Documents/Personal/game/.tools/mcp_venv/bin/blender-mcp",
+      "args": [],
+      "env": {
+        "BLENDER_PATH": "/home/dragonccm/Downloads/blender-5.3.1-linux-x64/blender"
+      }
+    }
+  }
+}

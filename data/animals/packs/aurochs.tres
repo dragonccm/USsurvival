@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="PackDef" format=3]
+
+[ext_resource type="Script" path="res://src/wildlife/pack_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"aurochs"
+members = Dictionary[StringName, Vector2i]({&"bull": Vector2i(2, 3)})
+count = 5
+biomes = Vector3(1, 0.05, 0.25)
+spacing = 110.0
+min_from_start = 75.0
+home_range = 20.0
+return_days = 2.0

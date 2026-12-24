@@ -1,0 +1,280 @@
+[gd_resource type="Resource" script_class="BiomeDef" load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://src/data/biome_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/data/scatter_def.gd" id="2"]
+
+[sub_resource type="Resource" id="grass"]
+script = ExtResource("2")
+id = &"grass"
+model_path = "res://assets/models/grass_a.glb"
+per_hectare = 9500.0
+min_height = 2.0
+max_height = 100.0
+max_slope_deg = 58.0
+scale_range = Vector2(0.5, 1.0)
+cluster = 0.6
+view_distance = 56.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="grass_slope"]
+script = ExtResource("2")
+id = &"grass"
+model_path = "res://assets/models/grass_a.glb"
+per_hectare = 12500.0
+min_height = 2.0
+max_height = 100.0
+min_slope_deg = 27.0
+max_slope_deg = 58.0
+scale_range = Vector2(0.6, 1.2)
+cluster = 0.1
+view_distance = 56.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="pine_b"]
+script = ExtResource("2")
+id = &"pine_b"
+model_path = "res://assets/models/pine_b.glb"
+per_hectare = 26.0
+min_height = 2.6
+max_height = 82.0
+max_slope_deg = 38.0
+scale_range = Vector2(0.55, 0.95)
+cluster = 0.6
+view_distance = 400.0
+lod_distance = 28.0
+cast_shadow = true
+collision_radius = 0.28
+collision_height = 5.0
+
+[sub_resource type="Resource" id="rock_a"]
+script = ExtResource("2")
+id = &"rock_a"
+model_path = "res://assets/models/rock_a.glb"
+per_hectare = 40.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.6, 2.4)
+cluster = 0.3
+view_distance = 230.0
+cast_shadow = true
+collision_radius = 0.7
+collision_height = 0.9
+
+[sub_resource type="Resource" id="rock_b"]
+script = ExtResource("2")
+id = &"rock_b"
+model_path = "res://assets/models/rock_b.glb"
+per_hectare = 26.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.7, 2.6)
+cluster = 0.3
+view_distance = 230.0
+cast_shadow = true
+collision_radius = 0.85
+collision_height = 0.65
+
+[sub_resource type="Resource" id="heather"]
+script = ExtResource("2")
+id = &"heather"
+model_path = "res://assets/models/heather_a.glb"
+per_hectare = 4200.0
+min_height = 2.2
+max_height = 110.0
+max_slope_deg = 52.0
+scale_range = Vector2(0.6, 1.35)
+cluster = 0.55
+view_distance = 58.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="bilberry"]
+script = ExtResource("2")
+id = &"bilberry"
+model_path = "res://assets/models/bilberry_a.glb"
+per_hectare = 1100.0
+min_height = 2.2
+max_height = 100.0
+max_slope_deg = 64.0
+scale_range = Vector2(0.6, 1.15)
+cluster = 0.6
+view_distance = 64.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="bilberry_slope"]
+script = ExtResource("2")
+id = &"bilberry"
+model_path = "res://assets/models/bilberry_a.glb"
+per_hectare = 5200.0
+min_height = 2.2
+max_height = 100.0
+min_slope_deg = 30.0
+max_slope_deg = 64.0
+scale_range = Vector2(0.8, 1.5)
+cluster = 0.1
+view_distance = 64.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="moonbell"]
+script = ExtResource("2")
+id = &"moonbell"
+model_path = "res://assets/models/moonbell_a.glb"
+per_hectare = 70.0
+min_height = 2.2
+max_height = 85.0
+max_slope_deg = 34.0
+scale_range = Vector2(0.6, 1.0)
+cluster = 0.6
+view_distance = 48.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="pine_bent"]
+script = ExtResource("2")
+id = &"pine_bent"
+model_path = "res://assets/models/pine_bent.glb"
+per_hectare = 45.0
+min_height = 3.0
+max_height = 100.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.7, 1.3)
+cluster = 0.4
+facing = 1
+view_distance = 300.0
+cast_shadow = true
+collision_radius = 0.2
+collision_height = 3.0
+
+[sub_resource type="Resource" id="juniper"]
+script = ExtResource("2")
+id = &"juniper"
+model_path = "res://assets/models/juniper_a.glb"
+per_hectare = 110.0
+min_height = 2.2
+max_height = 100.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.6
+view_distance = 170.0
+lod_distance = 26.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="juniper_slope"]
+script = ExtResource("2")
+id = &"juniper"
+model_path = "res://assets/models/juniper_a.glb"
+per_hectare = 420.0
+min_height = 2.2
+max_height = 100.0
+min_slope_deg = 22.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.7, 1.35)
+cluster = 0.2
+view_distance = 170.0
+lod_distance = 26.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="tallgrass"]
+script = ExtResource("2")
+id = &"tallgrass"
+model_path = "res://assets/models/tallgrass_a.glb"
+per_hectare = 420.0
+min_height = 1.1
+max_height = 100.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.6, 1.05)
+cluster = 0.6
+view_distance = 140.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="tallgrass_slope"]
+script = ExtResource("2")
+id = &"tallgrass"
+model_path = "res://assets/models/tallgrass_a.glb"
+per_hectare = 1200.0
+min_height = 1.1
+max_height = 100.0
+min_slope_deg = 18.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.2
+view_distance = 140.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="rocks"]
+script = ExtResource("2")
+id = &"rocks"
+model_path = "res://assets/models/rocks_a.glb"
+per_hectare = 40.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 50.0
+scale_range = Vector2(0.7, 2.0)
+cluster = 0.3
+view_distance = 200.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.6
+collision_height = 0.75
+
+[sub_resource type="Resource" id="cliff"]
+script = ExtResource("2")
+id = &"cliff"
+model_path = "res://assets/models/cliff_a.glb"
+per_hectare = 260.0
+min_height = 1.0
+max_height = 110.0
+min_slope_deg = 32.0
+max_slope_deg = 76.0
+scale_range = Vector2(0.6, 1.6)
+cluster = 0.15
+facing = 2
+view_distance = 300.0
+lod_distance = 45.0
+cast_shadow = true
+collision_radius = 1.0
+collision_height = 1.7
+
+[sub_resource type="Resource" id="pine_young"]
+script = ExtResource("2")
+id = &"pine_young"
+model_path = "res://assets/models/pine_young.glb"
+per_hectare = 40.0
+min_height = 2.6
+max_height = 88.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.5, 1.0)
+cluster = 0.5
+view_distance = 160.0
+lod_distance = 22.0
+cast_shadow = true
+collision_height = 4.0
+
+[sub_resource type="Resource" id="bush_b"]
+script = ExtResource("2")
+id = &"bush_b"
+model_path = "res://assets/models/bush_b.glb"
+per_hectare = 50.0
+min_height = 2.2
+max_height = 85.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.7, 1.1)
+cluster = 0.6
+view_distance = 140.0
+lod_distance = 20.0
+cast_shadow = true
+collision_height = 1.0
+
+[resource]
+script = ExtResource("1")
+id = &"highland"
+display_name = "Cao nguyên đá"
+ground_color = Color(0.165, 0.215, 0.115, 1)
+ground_color_alt = Color(0.265, 0.200, 0.190, 1)
+rock_color = Color(0.39, 0.38, 0.40, 1)
+shore_color = Color(0.55, 0.5, 0.38, 1)
+scatter = Array[ExtResource("2")]([SubResource("grass"), SubResource("grass_slope"), SubResource("pine_b"), SubResource("rock_a"), SubResource("rock_b"), SubResource("heather"), SubResource("bilberry"), SubResource("bilberry_slope"), SubResource("moonbell"), SubResource("pine_bent"), SubResource("juniper"), SubResource("juniper_slope"), SubResource("tallgrass"), SubResource("tallgrass_slope"), SubResource("rocks"), SubResource("cliff"), SubResource("pine_young"), SubResource("bush_b")])

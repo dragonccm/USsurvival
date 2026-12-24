@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"berry_pie"
+display_name = "Bánh quả rừng"
+description = "Vỏ giòn, nhân tím. Runes hiện rõ hơn khi no lòng."
+icon = &"berry_pie"
+tint = Color(0.74, 0.34, 0.66, 1)
+max_stamina = 30.0
+max_aether = 40.0
+aether_regen = 1.5
+duration = 1200.0

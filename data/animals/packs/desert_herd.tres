@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDef" format=3]
+
+[ext_resource type="Script" path="res://src/wildlife/pack_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"desert_herd"
+members = Dictionary[StringName, Vector2i]({&"camel": Vector2i(1, 2), &"gazelle": Vector2i(2, 4)})
+count = 5
+biomes = Vector3(0, 0, 0)
+lands = PackedFloat32Array(0, 0.3, 0.5, 0.6, 0.2)
+spacing = 58
+min_from_start = 60.0
+greeting_ring = Vector2(50, 95)
+home_range = 30

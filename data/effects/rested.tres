@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"rested"
+display_name = "Nghỉ Ngơi"
+icon = &"rested"
+harmful = false
+duration = 240.0
+modifiers = Dictionary[StringName, float]({&"stamina_regen": 1.5, &"health_regen": 1.5, &"aether_regen": 1.25, &"xp": 1.25})

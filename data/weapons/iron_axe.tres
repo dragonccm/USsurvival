@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"iron_axe"
+display_name = "Rìu sắt"
+damage = Dictionary[StringName, float]({&"slash": 28.0})
+model = &"tool_iron_axe"
+stagger = 28.0
+knockback = 2.8
+reach = 2.2
+arc_deg = 110.0
+stamina_cost = 12.0
+combo = Array[StringName]([&"attack", &"attack_2", &"attack_3"])
+combo_damage = Array[float]([1.0, 1.1, 1.7])
+hit_time = Array[float]([0.37, 0.34, 0.46])
+chain_time = Array[float]([0.52, 0.5, 0.85])
+job = &"fell"
+fell_power = 1.6
+mine_power = 1.2
+block_power = 24.0

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://dfpisimsgf5ce"]
+
+[ext_resource type="PackedScene" uid="uid://cyg4oh8o8ugxt" path="res://materials/coin.tscn" id="2_1o7s2"]
+[ext_resource type="Script" uid="uid://0gfgixhikw1y" path="res://objects/coin.gd" id="2_gaakh"]
+[ext_resource type="Texture2D" uid="uid://bhh3dmxk34je2" path="res://OBJ/Throwables/fireball_flare.png" id="3_iwokp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bnkeq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6hm51"]
+transparency = 1
+vertex_color_use_as_albedo = true
+albedo_color = Color(1.7686467, 1.4093742, 0.6772719, 1)
+albedo_texture = ExtResource("3_iwokp")
+billboard_mode = 1
+billboard_keep_scale = true
+proximity_fade_enabled = true
+
+[sub_resource type="Gradient" id="Gradient_7tsk2"]
+colors = PackedColorArray(0.996094, 0.910156, 0.351563, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1o7s2"]
+gradient = SubResource("Gradient_7tsk2")
+
+[sub_resource type="Curve" id="Curve_6a7l3"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.504298, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_iwokp"]
+curve = SubResource("Curve_6a7l3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_hyi47"]
+direction = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_max = 1.0
+gravity = Vector3(0, 0, 0)
+damping_min = 0.5
+damping_max = 0.5
+scale_min = 0.15
+scale_max = 0.15
+scale_curve = SubResource("CurveTexture_iwokp")
+color_ramp = SubResource("GradientTexture1D_1o7s2")
+
+[sub_resource type="QuadMesh" id="QuadMesh_744xy"]
+
+[node name="coin" type="Area3D" unique_id=1579155815]
+script = ExtResource("2_gaakh")
+
+[node name="Mesh" parent="." unique_id=124492208 instance=ExtResource("2_1o7s2")]
+transform = Transform3D(-1.3113417e-08, 0.3, -1.3113417e-08, 0, -1.3113417e-08, -0.3, -0.3, -1.3113417e-08, 5.7320567e-16, 0.00096583366, 0.4655159, 0.003155768)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=467679874]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("SphereShape3D_bnkeq")
+
+[node name="Particles" type="GPUParticles3D" parent="." unique_id=666770983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.447834, 0)
+material_override = SubResource("StandardMaterial3D_6hm51")
+fixed_fps = 0
+process_material = SubResource("ParticleProcessMaterial_hyi47")
+draw_pass_1 = SubResource("QuadMesh_744xy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

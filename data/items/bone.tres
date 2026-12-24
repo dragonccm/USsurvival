@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"bone"
+display_name = "Xương cổ"
+description = "Xương của kẻ không chịu nằm yên."
+icon = &"bone"
+color = Color(0.88, 0.84, 0.70, 1)
+quest = false

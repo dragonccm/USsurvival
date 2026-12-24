@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hunter_stew"
+display_name = "Hầm thợ săn"
+description = "Thịt, nấm và rễ, ninh tới lúc sao mọc."
+icon = &"hunter_stew"
+tint = Color(0.7, 0.34, 0.16, 1)
+max_health = 60.0
+max_stamina = 35.0
+health_regen = 2.0
+duration = 1200.0

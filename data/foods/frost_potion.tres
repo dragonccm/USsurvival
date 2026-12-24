@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+[ext_resource type="Resource" path="res://data/effects/frostward.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"frost_potion"
+display_name = "Rượu ấm máu"
+description = "Tàn lửa hoà trong rượu mật. Năm phút không biết rét."
+icon = &"frost_potion"
+tint = Color(1.0, 0.56, 0.2, 1)
+effect = ExtResource("2")
+potion = true
+duration = 300.0
+cures = Array[StringName]([&"chilled", &"wet"])

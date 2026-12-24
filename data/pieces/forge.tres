@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"forge"
+display_name = "Lò rèn"
+description = "Lò đá bụng đỏ lửa: nung than, luyện sắt, rèn vũ khí."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"stone": 12, &"clay": 4, &"wood": 4})
+model = &"forge"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.8, 0.05)
+contact_size = Vector3(1.5, 1.6, 1.4)
+boxes = PackedVector3Array(0, 0.55, 0.05, 1.4, 1.1, 1.25, 0, 1.45, 0.2, 0.7, 0.9, 0.7)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true

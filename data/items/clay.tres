@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/item_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"clay"
+display_name = "Đất sét"
+description = "Mềm, lạnh và nặng. Lửa sẽ dạy nó đứng thẳng."
+icon = &"clay"
+color = Color(0.8, 0.5, 0.36, 1)
+quest = false

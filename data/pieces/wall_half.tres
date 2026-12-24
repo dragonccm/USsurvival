@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"wall_half"
+display_name = "Tường lửng"
+description = "Cao nửa tường: làm lan can, hoặc chèn dưới mái."
+category = 1
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 1})
+model = &"wall_half"
+snaps = PackedVector3Array(-1, 0, 0, 1, 0, 0, -1, 1.2, 0, 1, 1.2, 0)
+contact_at = Vector3(0, 0.6, 0)
+contact_size = Vector3(2, 1.2, 0.2)
+boxes = PackedVector3Array(0, 0.6, 0, 2.1, 1.2, 0.2)
+loss_up = 10.0
+loss_side = 26.0

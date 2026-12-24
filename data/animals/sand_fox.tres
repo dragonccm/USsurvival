@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"sand_fox"
+display_name = "Cáo cát"
+model_path = "res://assets/models/animal_sand_fox.glb"
+faction = &"wildlife"
+max_health = 20.0
+body_radius = 0.2
+body_height = 0.45
+walk_speed = 0.9
+run_speed = 8.6
+turn_speed = 9.0
+drops = Dictionary[StringName, float]({&"meat": 0.5, &"hide": 0.4, &"venom_gland": 0.4})
+flinch_threshold = 7.0
+stagger_limit = 18.0
+stagger_time = 0.7
+bar_height = 0.7
+temper = "fox"
+alert_walk = 11.0
+alert_run = 25.0
+settle_range = 38.0
+stray = 12.0
+graze_time = Vector2(3, 7)
+body_length = 0.6

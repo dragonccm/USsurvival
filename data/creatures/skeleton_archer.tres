@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="FoeDef" format=3]
+
+[ext_resource type="Script" path="res://src/creatures/foe_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"skeleton_archer"
+display_name = "Cung Thủ Xương"
+model_path = "res://assets/models/skeleton_archer.glb"
+max_health = 42.0
+resist = Dictionary[StringName, float]({&"pierce": 0.45, &"slash": 0.9, &"blunt": 1.7, &"frost": 0.8, &"poison": 0.0})
+body_radius = 0.34
+walk_speed = 1.5
+run_speed = 4.4
+turn_speed = 6.5
+sight_range = 24.0
+sight_arc_deg = 130.0
+hearing_range = 6.5
+style = "ranged"
+damage = Dictionary[StringName, float]({&"pierce": 10.0})
+attack_range = 19.0
+keep_distance = 7.0
+attack_cooldown = 1.5
+hit_time = 0.1
+knockback = 1.2
+projectile_speed = 25.0
+stagger_limit = 40.0
+stagger_decay = 10.0
+stagger_time = 2.2
+drops = Dictionary[StringName, float]({&"bone": 0.85, &"honey": 0.2})
+shot_stagger = 12.0
+flinch_threshold = 8.0
+flinch_immunity = 2.2
+alert_range = 18.0

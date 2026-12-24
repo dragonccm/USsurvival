@@ -1,0 +1,14 @@
+[remap]
+
+importer="glsl"
+type="RDShaderFile"
+uid="uid://cyyfld4fkq5uc"
+path="res://.godot/imported/trample.glsl-6ba06e69a583b3c4b0da6f0be1efbe1b.res"
+
+[deps]
+
+source_file="res://src/nature/trample.glsl"
+dest_files=["res://.godot/imported/trample.glsl-6ba06e69a583b3c4b0da6f0be1efbe1b.res"]
+
+[params]
+

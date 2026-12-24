@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cjtj170hd1dyx"]
+
+[ext_resource type="Script" uid="uid://bli5lbjt4l3b2" path="res://scripts/equipment_slots_view.gd" id="1_script"]
+
+[node name="EquipmentSlotsView" type="Control" unique_id=1790099585]
+custom_minimum_size = Vector2(160, 232)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_script")

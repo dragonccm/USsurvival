@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="WeaponDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"shovel"
+display_name = "Xẻng đá"
+damage = Dictionary[StringName, float]({&"blunt": 11.0})
+model = &"tool_shovel"
+stagger = 20.0
+knockback = 2.6
+reach = 2.2
+arc_deg = 100.0
+stamina_cost = 9.0
+combo = Array[StringName]([&"attack", &"attack_2"])
+combo_damage = Array[float]([1.0, 1.1])
+hit_time = Array[float]([0.37, 0.34])
+chain_time = Array[float]([0.6, 0.6])
+job = &"dig"
+fell_power = 0.4
+mine_power = 0.5
+work_clips = Array[StringName]([&"dig", &"dig"])
+block_power = 12.0

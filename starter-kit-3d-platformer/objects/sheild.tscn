@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://q5optto6s4ru"]
+
+[ext_resource type="PackedScene" uid="uid://i13xlygppc8w" path="res://OBJ/Sheild/Sheild.gltf" id="1_qyu78"]
+
+[node name="Sheild" unique_id=1838905769 instance=ExtResource("1_qyu78")]

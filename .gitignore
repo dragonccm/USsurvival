@@ -1,0 +1,6 @@
+.godot/
+.tools/
+/build/
+/captures/
+__pycache__/
+*.blend1

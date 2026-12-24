@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FoodDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/food_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"grilled_meat"
+display_name = "Thịt nướng"
+description = "Mỡ xèo trên than. Chắc bụng suốt buổi săn."
+icon = &"grilled_meat"
+tint = Color(0.8, 0.42, 0.2, 1)
+max_health = 45.0
+max_stamina = 10.0
+health_regen = 1.0
+duration = 900.0

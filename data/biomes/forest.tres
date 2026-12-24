@@ -1,0 +1,404 @@
+[gd_resource type="Resource" script_class="BiomeDef" load_steps=29 format=3]
+
+[ext_resource type="Script" path="res://src/data/biome_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/data/scatter_def.gd" id="2"]
+
+[sub_resource type="Resource" id="grass"]
+script = ExtResource("2")
+id = &"grass"
+model_path = "res://assets/models/grass_a.glb"
+per_hectare = 6500.0
+min_height = 2.0
+max_height = 100.0
+max_slope_deg = 58.0
+scale_range = Vector2(0.6, 1.2)
+cluster = 0.6
+view_distance = 56.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="grass_slope"]
+script = ExtResource("2")
+id = &"grass"
+model_path = "res://assets/models/grass_a.glb"
+per_hectare = 11000.0
+min_height = 2.0
+max_height = 100.0
+min_slope_deg = 27.0
+max_slope_deg = 58.0
+scale_range = Vector2(0.6, 1.25)
+cluster = 0.1
+view_distance = 56.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="fern"]
+script = ExtResource("2")
+id = &"fern"
+model_path = "res://assets/models/fern_a.glb"
+per_hectare = 3000.0
+min_height = 2.0
+max_height = 85.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.7, 1.4)
+cluster = 0.55
+view_distance = 58.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="bilberry"]
+script = ExtResource("2")
+id = &"bilberry"
+model_path = "res://assets/models/bilberry_a.glb"
+per_hectare = 2300.0
+min_height = 2.2
+max_height = 100.0
+max_slope_deg = 64.0
+scale_range = Vector2(0.7, 1.35)
+cluster = 0.35
+view_distance = 64.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="bilberry_slope"]
+script = ExtResource("2")
+id = &"bilberry"
+model_path = "res://assets/models/bilberry_a.glb"
+per_hectare = 5200.0
+min_height = 2.2
+max_height = 100.0
+min_slope_deg = 30.0
+max_slope_deg = 64.0
+scale_range = Vector2(0.8, 1.5)
+cluster = 0.1
+view_distance = 64.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="pine_a"]
+script = ExtResource("2")
+id = &"pine_a"
+model_path = "res://assets/models/pine_a.glb"
+per_hectare = 105.0
+min_height = 2.6
+max_height = 72.0
+max_slope_deg = 38.0
+scale_range = Vector2(0.8, 1.35)
+cluster = 0.6
+view_distance = 400.0
+lod_distance = 28.0
+cast_shadow = true
+collision_radius = 0.28
+collision_height = 5.0
+
+[sub_resource type="Resource" id="pine_b"]
+script = ExtResource("2")
+id = &"pine_b"
+model_path = "res://assets/models/pine_b.glb"
+per_hectare = 125.0
+min_height = 2.6
+max_height = 82.0
+max_slope_deg = 38.0
+scale_range = Vector2(0.85, 1.45)
+cluster = 0.6
+view_distance = 400.0
+lod_distance = 28.0
+cast_shadow = true
+collision_radius = 0.28
+collision_height = 5.0
+
+[sub_resource type="Resource" id="birch"]
+script = ExtResource("2")
+id = &"birch"
+model_path = "res://assets/models/birch_a.glb"
+per_hectare = 42.0
+min_height = 2.6
+max_height = 66.0
+max_slope_deg = 36.0
+scale_range = Vector2(0.8, 1.3)
+cluster = 0.85
+view_distance = 400.0
+lod_distance = 28.0
+cast_shadow = true
+collision_radius = 0.28
+collision_height = 5.0
+
+[sub_resource type="Resource" id="rock_a"]
+script = ExtResource("2")
+id = &"rock_a"
+model_path = "res://assets/models/rock_a.glb"
+per_hectare = 16.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.5, 1.8)
+cluster = 0.3
+view_distance = 230.0
+cast_shadow = true
+collision_radius = 0.7
+collision_height = 0.9
+
+[sub_resource type="Resource" id="rock_b"]
+script = ExtResource("2")
+id = &"rock_b"
+model_path = "res://assets/models/rock_b.glb"
+per_hectare = 12.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.6, 2.2)
+cluster = 0.3
+view_distance = 230.0
+cast_shadow = true
+collision_radius = 0.85
+collision_height = 0.65
+
+[sub_resource type="Resource" id="flowers"]
+script = ExtResource("2")
+id = &"flowers"
+model_path = "res://assets/models/flowers_a.glb"
+per_hectare = 260.0
+min_height = 2.2
+max_height = 80.0
+max_slope_deg = 34.0
+scale_range = Vector2(0.6, 1.0)
+cluster = 0.8
+view_distance = 50.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="moonbell"]
+script = ExtResource("2")
+id = &"moonbell"
+model_path = "res://assets/models/moonbell_a.glb"
+per_hectare = 520.0
+min_height = 2.2
+max_height = 85.0
+max_slope_deg = 34.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.7
+view_distance = 48.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="glowcap"]
+script = ExtResource("2")
+id = &"glowcap"
+model_path = "res://assets/models/glowcap_a.glb"
+per_hectare = 620.0
+min_height = 2.2
+max_height = 75.0
+max_slope_deg = 34.0
+scale_range = Vector2(0.7, 2.1)
+cluster = 0.7
+view_distance = 50.0
+cast_shadow = false
+
+[sub_resource type="Resource" id="pine_old"]
+script = ExtResource("2")
+id = &"pine_old"
+model_path = "res://assets/models/pine_old.glb"
+per_hectare = 20.0
+min_height = 3.0
+max_height = 62.0
+max_slope_deg = 30.0
+scale_range = Vector2(0.85, 1.2)
+cluster = 0.2
+view_distance = 400.0
+lod_distance = 36.0
+cast_shadow = true
+collision_radius = 0.62
+collision_height = 8.0
+
+[sub_resource type="Resource" id="pine_young"]
+script = ExtResource("2")
+id = &"pine_young"
+model_path = "res://assets/models/pine_young.glb"
+per_hectare = 230.0
+min_height = 2.6
+max_height = 88.0
+max_slope_deg = 46.0
+scale_range = Vector2(0.5, 1.3)
+cluster = 0.35
+view_distance = 160.0
+lod_distance = 22.0
+cast_shadow = true
+collision_height = 4.0
+
+[sub_resource type="Resource" id="bush_a"]
+script = ExtResource("2")
+id = &"bush_a"
+model_path = "res://assets/models/bush_a.glb"
+per_hectare = 110.0
+min_height = 2.2
+max_height = 72.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.4
+view_distance = 150.0
+lod_distance = 20.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="bush_a_edge"]
+script = ExtResource("2")
+id = &"bush_a"
+model_path = "res://assets/models/bush_a.glb"
+per_hectare = 200.0
+min_height = 2.2
+max_height = 72.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.7, 1.35)
+cluster = 0.4
+edge = 1.0
+view_distance = 150.0
+lod_distance = 20.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="bush_b"]
+script = ExtResource("2")
+id = &"bush_b"
+model_path = "res://assets/models/bush_b.glb"
+per_hectare = 120.0
+min_height = 2.2
+max_height = 85.0
+max_slope_deg = 44.0
+scale_range = Vector2(0.7, 1.2)
+cluster = 0.5
+view_distance = 140.0
+lod_distance = 20.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="log"]
+script = ExtResource("2")
+id = &"log"
+model_path = "res://assets/models/log_a.glb"
+per_hectare = 14.0
+min_height = 2.6
+max_height = 70.0
+max_slope_deg = 20.0
+scale_range = Vector2(0.8, 1.35)
+cluster = 0.2
+view_distance = 110.0
+lod_distance = 30.0
+cast_shadow = true
+collision_radius = 0.36
+collision_height = 0.62
+collision_length = 4.8
+
+[sub_resource type="Resource" id="stump"]
+script = ExtResource("2")
+id = &"stump"
+model_path = "res://assets/models/stump_a.glb"
+per_hectare = 14.0
+min_height = 2.6
+max_height = 70.0
+max_slope_deg = 15.0
+scale_range = Vector2(0.8, 1.4)
+cluster = 0.3
+view_distance = 110.0
+lod_distance = 26.0
+cast_shadow = true
+collision_radius = 0.42
+collision_height = 0.6
+
+[sub_resource type="Resource" id="juniper"]
+script = ExtResource("2")
+id = &"juniper"
+model_path = "res://assets/models/juniper_a.glb"
+per_hectare = 260.0
+min_height = 2.2
+max_height = 100.0
+min_slope_deg = 20.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.7, 1.3)
+cluster = 0.3
+view_distance = 170.0
+lod_distance = 26.0
+cast_shadow = true
+collision_height = 1.0
+
+[sub_resource type="Resource" id="tallgrass"]
+script = ExtResource("2")
+id = &"tallgrass"
+model_path = "res://assets/models/tallgrass_a.glb"
+per_hectare = 220.0
+min_height = 1.1
+max_height = 100.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.6, 1.1)
+cluster = 0.6
+view_distance = 140.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="tallgrass_slope"]
+script = ExtResource("2")
+id = &"tallgrass"
+model_path = "res://assets/models/tallgrass_a.glb"
+per_hectare = 1200.0
+min_height = 1.1
+max_height = 100.0
+min_slope_deg = 26.0
+max_slope_deg = 62.0
+scale_range = Vector2(0.7, 1.25)
+cluster = 0.25
+view_distance = 140.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="rocks"]
+script = ExtResource("2")
+id = &"rocks"
+model_path = "res://assets/models/rocks_a.glb"
+per_hectare = 18.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 50.0
+scale_range = Vector2(0.6, 1.6)
+cluster = 0.3
+view_distance = 200.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.6
+collision_height = 0.75
+
+[sub_resource type="Resource" id="rocks_slope"]
+script = ExtResource("2")
+id = &"rocks"
+model_path = "res://assets/models/rocks_a.glb"
+per_hectare = 30.0
+min_height = 0.3
+max_height = 110.0
+min_slope_deg = 20.0
+max_slope_deg = 50.0
+scale_range = Vector2(0.7, 1.8)
+cluster = 0.4
+view_distance = 200.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.6
+collision_height = 0.75
+
+[sub_resource type="Resource" id="cliff"]
+script = ExtResource("2")
+id = &"cliff"
+model_path = "res://assets/models/cliff_a.glb"
+per_hectare = 150.0
+min_height = 1.0
+max_height = 110.0
+min_slope_deg = 34.0
+max_slope_deg = 76.0
+scale_range = Vector2(0.6, 1.4)
+cluster = 0.3
+facing = 2
+view_distance = 300.0
+lod_distance = 45.0
+cast_shadow = true
+collision_radius = 1.0
+collision_height = 1.7
+
+[resource]
+script = ExtResource("1")
+id = &"forest"
+display_name = "Rừng thông"
+ground_color = Color(0.040, 0.150, 0.068, 1)
+ground_color_alt = Color(0.110, 0.185, 0.045, 1)
+rock_color = Color(0.39, 0.38, 0.40, 1)
+shore_color = Color(0.55, 0.5, 0.38, 1)
+scatter = Array[ExtResource("2")]([SubResource("grass"), SubResource("grass_slope"), SubResource("fern"), SubResource("bilberry"), SubResource("bilberry_slope"), SubResource("pine_a"), SubResource("pine_b"), SubResource("birch"), SubResource("rock_a"), SubResource("rock_b"), SubResource("flowers"), SubResource("moonbell"), SubResource("glowcap"), SubResource("pine_old"), SubResource("pine_young"), SubResource("bush_a"), SubResource("bush_a_edge"), SubResource("bush_b"), SubResource("log"), SubResource("stump"), SubResource("juniper"), SubResource("tallgrass"), SubResource("tallgrass_slope"), SubResource("rocks"), SubResource("rocks_slope"), SubResource("cliff")])

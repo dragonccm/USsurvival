@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"house"
+chapter = "Khúc thứ ba"
+title = "Đại sảnh đầu tiên"
+verse = "Nhà nhỏ vẫn hơn không nhà:
+dưới mái của mình, ai cũng là chủ."
+task = "Bấm B để dựng nhà: sàn, vách, mái và bếp lửa"
+whisper = "Dựng nền trước, vách sau, mái sau cùng.
+Và đừng quên trái tim của ngôi nhà: bếp lửa."
+gift = ""
+needs = Dictionary[StringName, int]({&"floor": 4, &"wall": 6, &"roof": 4, &"hearth": 1})

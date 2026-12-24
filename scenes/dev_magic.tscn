@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world.tscn" id="1"]
+[ext_resource type="Script" path="res://src/magic/dev/dev_magic.gd" id="2"]
+
+[node name="DevMagic" type="Node3D"]
+script = ExtResource("2")
+
+[node name="World" parent="." instance=ExtResource("1")]
+
+[node name="Watcher" type="Camera3D" parent="."]
+physics_interpolation_mode = 2
+fov = 62.0
+near = 0.08
+far = 4000.0

@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b1agpjf623vjv"]
+
+[ext_resource type="Script" uid="uid://l8yemqphshbk" path="res://scripts/checkpoint.gd" id="2_script"]
+[ext_resource type="PackedScene" uid="uid://cmbvrbxy18ij" path="res://materials/flag.tscn" id="2_t1bj6"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_trigger"]
+radius = 1.25
+height = 2.5
+
+[node name="Checkpoint" type="Node3D" unique_id=1294247844]
+script = ExtResource("2_script")
+
+[node name="FlagModel" parent="." unique_id=667284232 instance=ExtResource("2_t1bj6")]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="Trigger" type="Area3D" parent="." unique_id=1180289123]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
+collision_layer = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Trigger" unique_id=1418687624]
+shape = SubResource("CapsuleShape3D_trigger")

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"floor"
+display_name = "Sàn gỗ"
+description = "Ván sồi ghép khít. Lát tầng trên hoặc nối từ nền ra."
+category = 0
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 2})
+model = &"floor"
+snaps = PackedVector3Array(-1, 0, -1, 1, 0, -1, -1, 0, 1, 1, 0, 1)
+contact_at = Vector3(0, -0.08, 0)
+contact_size = Vector3(2, 0.2, 2)
+boxes = PackedVector3Array(0, -0.08, 0, 2, 0.2, 2)
+loss_up = 14.0
+loss_side = 24.0
+auto_turn = false

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="AnimalDef" format=3]
+
+[ext_resource type="Script" path="res://src/data/animal_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/creatures/attack_def.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"horse"
+display_name = "Ngựa hoang"
+model_path = "res://assets/models/animal_horse.glb"
+faction = &"wildlife"
+max_health = 140.0
+body_radius = 0.48
+body_height = 1.55
+walk_speed = 1.35
+run_speed = 10.6
+turn_speed = 5.0
+drops = Dictionary[StringName, float]({&"meat": 2.8, &"hide": 1.6})
+flinch_threshold = 38.0
+stagger_limit = 70.0
+stagger_time = 1.5
+bar_height = 2.2
+temper = "herd"
+alert_walk = 12.0
+alert_run = 31.0
+body_length = 1.8

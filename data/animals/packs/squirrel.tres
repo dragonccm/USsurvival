@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PackDef" format=3]
+
+[ext_resource type="Script" path="res://src/wildlife/pack_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"squirrel"
+members = Dictionary[StringName, Vector2i]({&"squirrel": Vector2i(1, 2)})
+count = 8
+biomes = Vector3(0.2, 1, 0.1)
+lands = PackedFloat32Array(0.6, 0, 0, 0, 0)
+spacing = 50
+min_from_start = 60.0
+greeting_ring = Vector2(50, 95)
+home_range = 22

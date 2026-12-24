@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"torch"
+display_name = "Đuốc đứng"
+description = "Giỏ sắt đượm nhựa thông, cháy suốt đêm dài."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"wood": 1, &"resin": 1})
+model = &"torch"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.8, 0)
+contact_size = Vector3(0.4, 1.6, 0.4)
+boxes = PackedVector3Array(0, 0.8, 0, 0.26, 1.6, 0.26)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true
+comfort_kind = &"torch"
+comfort_points = 1

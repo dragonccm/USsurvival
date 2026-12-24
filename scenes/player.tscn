@@ -1,0 +1,65 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://src/player/player.gd" id="1"]
+[ext_resource type="Resource" path="res://data/characters/einherjar.tres" id="2"]
+[ext_resource type="Script" path="res://src/player/player_avatar.gd" id="3"]
+[ext_resource type="Script" path="res://src/player/camera_rig.gd" id="4"]
+[ext_resource type="Script" path="res://src/player/local_input.gd" id="5"]
+[ext_resource type="Script" path="res://src/player/interactor.gd" id="6"]
+[ext_resource type="PackedScene" path="res://assets/models/viking.glb" id="7"]
+[ext_resource type="PackedScene" path="res://assets/models/axe.glb" id="8"]
+[ext_resource type="PackedScene" path="res://assets/models/staff.glb" id="9"]
+[ext_resource type="Resource" path="res://data/weapons/axe.tres" id="10"]
+[ext_resource type="Resource" path="res://data/characters/einherjar_feel.tres" id="11"]
+[ext_resource type="Script" path="res://src/survival/survival.gd" id="12"]
+[ext_resource type="Script" path="res://src/magic/spell_caster.gd" id="13"]
+[ext_resource type="PackedScene" path="res://assets/models/shield.glb" id="14"]
+[ext_resource type="Resource" path="res://data/characters/einherjar_motion.tres" id="15"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+radius = 0.34
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 13
+script = ExtResource("1")
+def = ExtResource("2")
+weapon = ExtResource("10")
+feel = ExtResource("11")
+motion = ExtResource("15")
+
+[node name="Shape" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("shape")
+
+[node name="Avatar" type="Node3D" parent="."]
+script = ExtResource("3")
+model = ExtResource("7")
+axe = ExtResource("8")
+staff = ExtResource("9")
+shield = ExtResource("14")
+
+[node name="Interactor" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("6")
+
+[node name="Survival" type="Node" parent="."]
+script = ExtResource("12")
+
+[node name="SpellCaster" type="Node" parent="."]
+script = ExtResource("13")
+
+[node name="LocalInput" type="Node" parent="."]
+script = ExtResource("5")
+
+[node name="CameraRig" type="Node3D" parent="."]
+physics_interpolation_mode = 2
+top_level = true
+script = ExtResource("4")
+
+[node name="Camera" type="Camera3D" parent="CameraRig"]
+physics_interpolation_mode = 2
+fov = 62.0
+near = 0.08
+far = 4000.0

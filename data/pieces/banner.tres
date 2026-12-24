@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"banner"
+display_name = "Cờ Yggdrasil"
+description = "Cây thế giới thêu chỉ vàng trên nền đỏ. Treo lên tường."
+category = 4
+place = 3
+cost = Dictionary[StringName, int]({&"wood": 1, &"resin": 1})
+model = &"banner"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.05, -0.07)
+contact_size = Vector3(1, 1.75, 0.14)
+boxes = PackedVector3Array()
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true
+comfort_kind = &"banner"
+comfort_points = 1

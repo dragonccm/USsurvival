@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MusicTrack" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_track.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"soulforge"
+title = "Soulforge"
+path = "res://assets/music/soulforge.ogg"
+length = 558.0
+loudness = -18.2
+peak = -0.9
+cues = Array[float]([140.0, 264.0, 444.0])
+body_end = 500.0

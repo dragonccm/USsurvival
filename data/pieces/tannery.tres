@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"tannery"
+display_name = "Giá thuộc da"
+description = "Khung căng da thú, xông nhựa thông cho mềm và bền."
+category = 4
+place = 2
+cost = Dictionary[StringName, int]({&"wood": 6, &"fiber": 4})
+model = &"tannery"
+snaps = PackedVector3Array()
+contact_at = Vector3(0, 0.85, 0)
+contact_size = Vector3(1.7, 1.7, 0.7)
+boxes = PackedVector3Array(0, 0.85, 0, 1.6, 1.6, 0.3)
+loss_up = 5.0
+loss_side = 30.0
+bears = false
+small = true

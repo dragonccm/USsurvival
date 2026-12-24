@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"runes"
+chapter = "Khúc thứ năm"
+title = "Ba cổ rune"
+verse = "Kenaz cháy. Isa ngủ. Thurisaz cắn.
+Ba cột sáng mọc lên từ mộ những lính gác cũ."
+task = "Theo cột sáng, hạ lính gác và nhận rune"
+whisper = "Lửa ở nơi gần nhất, băng nằm chỗ trũng, sấm đợi trên cao.
+Người chết canh giữ chúng. Người chết sợ lửa."
+gift = "Đã học phép Gungnir, bấm R"
+needs = Dictionary[StringName, int]({&"runes": 3})

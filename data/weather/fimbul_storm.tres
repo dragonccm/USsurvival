@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeatherDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weather_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"fimbul_storm"
+display_name = "Bão Fimbulvetr"
+cloud_cover = 0.55
+sun_multiplier = 0.16
+fog_density = 0.009
+fog_tint = Color(0.52, 0.86, 1.18, 1)
+wind_strength = 0.9
+rain = 0.0
+snow = 1.0
+wetness = 0.1
+lightning = 0.0
+aurora = 1.0
+dusk = 0.92
+weight = 0.0

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SagaStep" format=3]
+
+[ext_resource type="Script" path="res://src/data/saga_step.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"volva"
+chapter = "Khúc thứ nhất"
+title = "Tiếng gọi của völva"
+verse = "Giữa đền cổ, một giọng nói già hơn tuyết
+đang gọi đúng tên ngươi."
+task = "Tới bia rune trong đền cổ, bấm E để lắng nghe"
+whisper = "Ta thấy cây tần bì tên Yggdrasil, vòm lá đẫm sương trắng.
+Ta thấy gã khổng lồ Hrímnir ngồi canh mùa đông dưới gốc nó.
+Ngươi đã ngã xuống một lần, einherjar. Hãy đứng dậy bằng lửa của chính mình."
+gift = ""
+needs = Dictionary[StringName, int]({&"heard": 1})

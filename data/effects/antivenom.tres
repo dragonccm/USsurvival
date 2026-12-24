@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EffectDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/effect_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"antivenom"
+display_name = "Kháng Độc"
+icon = &"antivenom"
+harmful = false
+duration = 240.0
+modifiers = Dictionary[StringName, float]({&"resist_poison": 0.3})

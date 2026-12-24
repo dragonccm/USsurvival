@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="PieceDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/piece_def.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"roof_steep"
+display_name = "Mái dốc"
+description = "Mái rạ dựng đứng như mũi thuyền rồng, tuyết không đọng nổi."
+category = 3
+place = 1
+cost = Dictionary[StringName, int]({&"wood": 3})
+model = &"roof_steep"
+snaps = PackedVector3Array(-1, 0, 1, 1, 0, 1, -1, 2.4, -1, 1, 2.4, -1)
+contact_at = Vector3(0, 1.24481, 0.0537755)
+contact_size = Vector3(2, 0.14, 3.1241)
+contact_pitch = 50.1944
+boxes = PackedVector3Array(0, 1.08349, 0.188214, 2.36, 0.14, 3.5441)
+box_pitch = 50.1944
+loss_up = 13.0
+loss_side = 26.0
+is_roof = true

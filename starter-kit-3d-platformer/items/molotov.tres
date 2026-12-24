@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemDefinition" format=3 uid="uid://0j44dq7fvugb"]
+
+[ext_resource type="Script" uid="uid://664wl2rdl238" path="res://scripts/item_definition.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://naoawpk6ocj0" path="res://icons/moly.png" id="2_icon"]
+[ext_resource type="PackedScene" uid="uid://di7ibhuosanqr" path="res://OBJ/Throwables/fire_grenade.tscn" id="3_projectile"]
+
+[resource]
+script = ExtResource("1_script")
+item_id = &"molotov"
+display_name = "Molotov"
+description = "Throw a fireball that spreads flames across the impact area."
+icon = ExtResource("2_icon")
+rarity = "rare"
+category = "consumable"
+equipment_slots = 8
+throwable_scene = ExtResource("3_projectile")
+throw_upward_impulse = 10.0

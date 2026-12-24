@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MusicTrack" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_track.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"whisperwind"
+title = "Whisperwind"
+path = "res://assets/music/whisperwind.ogg"
+length = 325.0
+loudness = -20.5
+peak = -4.6

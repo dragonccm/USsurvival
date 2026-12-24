@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MusicTrack" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/audio/music_track.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"thundershade"
+title = "Thundershade"
+path = "res://assets/music/thundershade.ogg"
+length = 357.0
+loudness = -17.6
+peak = -2.5
+cues = Array[float]([28.0, 140.0])
+body_end = 310.0

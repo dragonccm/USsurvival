@@ -1,0 +1,109 @@
+[gd_resource type="Resource" script_class="BiomeDef" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://src/data/biome_def.gd" id="1"]
+[ext_resource type="Script" path="res://src/data/scatter_def.gd" id="2"]
+
+[sub_resource type="Resource" id="emberaloe"]
+script = ExtResource("2")
+id = &"emberaloe"
+model_path = "res://assets/models/emberaloe_a.glb"
+per_hectare = 520.0
+min_height = 1.6
+max_height = 70.0
+max_slope_deg = 42.0
+scale_range = Vector2(0.65, 1.35)
+cluster = 0.7
+view_distance = 70.0
+cast_shadow = false
+collision_height = 1.0
+
+[sub_resource type="Resource" id="emberstone"]
+script = ExtResource("2")
+id = &"emberstone"
+model_path = "res://assets/models/emberstone_a.glb"
+per_hectare = 34.0
+min_height = 0.5
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.7, 2.2)
+cluster = 0.35
+view_distance = 230.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.8
+collision_height = 0.9
+
+[sub_resource type="Resource" id="redrock"]
+script = ExtResource("2")
+id = &"redrock"
+model_path = "res://assets/models/redrock_a.glb"
+per_hectare = 26.0
+min_height = 0.3
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.6, 2.0)
+cluster = 0.3
+view_distance = 230.0
+lod_distance = 34.0
+cast_shadow = true
+collision_radius = 0.8
+collision_height = 1.0
+
+[sub_resource type="Resource" id="redspire"]
+script = ExtResource("2")
+id = &"redspire"
+model_path = "res://assets/models/redspire_a.glb"
+per_hectare = 10.0
+min_height = 1.4
+max_height = 110.0
+max_slope_deg = 38.0
+scale_range = Vector2(0.6, 1.2)
+cluster = 0.5
+view_distance = 360.0
+lod_distance = 40.0
+cast_shadow = true
+collision_radius = 0.9
+collision_height = 6.0
+
+[sub_resource type="Resource" id="basalt"]
+script = ExtResource("2")
+id = &"basalt"
+model_path = "res://assets/models/basalt_a.glb"
+per_hectare = 10.0
+min_height = 0.8
+max_height = 110.0
+max_slope_deg = 48.0
+scale_range = Vector2(0.6, 1.4)
+cluster = 0.4
+view_distance = 360.0
+lod_distance = 42.0
+cast_shadow = true
+collision_radius = 1.4
+collision_height = 3.2
+
+[sub_resource type="Resource" id="redarch"]
+script = ExtResource("2")
+id = &"redarch"
+model_path = "res://assets/models/redarch_a.glb"
+per_hectare = 2.5
+min_height = 2.5
+max_height = 90.0
+max_slope_deg = 32.0
+scale_range = Vector2(0.7, 1.05)
+cluster = 0.5
+view_distance = 400.0
+lod_distance = 45.0
+cast_shadow = true
+collision_radius = 0.5
+collision_height = 5.0
+collision_posts = PackedVector3Array(-0.75, 0.0, 0.18, 0.75, 0.0, 0.18)
+
+[resource]
+script = ExtResource("1")
+id = &"ember"
+display_name = "Đất than hồng"
+ground_color = Color(0.16, 0.085, 0.06, 1)
+ground_color_alt = Color(0.26, 0.11, 0.06, 1)
+rock_color = Color(0.3, 0.15, 0.12, 1)
+shore_color = Color(0.42, 0.3, 0.22, 1)
+scatter = Array[ExtResource("2")]([SubResource("emberaloe"), SubResource("emberstone"), SubResource("redrock"), SubResource("redspire"), SubResource("basalt"), SubResource("redarch")])
