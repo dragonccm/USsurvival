@@ -2,12 +2,22 @@ class_name SatchelPanel
 extends Control
 ## Túi đồ (phím Tab): chỉ để xem, game vẫn chạy và chuột vẫn điều khiển camera. Kèm dòng báo vật vừa nhặt.
 
-const SIZE := Vector2(1120, 596)
-const PAD := 34.0
-const HEAD := 92.0
-const ROW := 74.0
+signal toggled(on: bool)
+
+const SIZE := Vector2(1780, 960)
+const PAD := 36.0
+const HEAD := 104.0
+const MAT_W := 736.0
+const SIDE_W := 450.0
+const COL_GAP := 24.0
+const SUB_GAP := 14.0
+const ROW_GAP := 4.0
+const ROW_M := 66.0
+const ROW_S := 46.0
+const CELL_M := 48.0
+const CELL_S := 36.0
 const BOX := 58.0
-const EPIC := 118.0
+const EPIC_TOP := 132.0
 const OPEN_TIME := 0.18
 const TOAST_DOWN := 210.0 ## chừa vòm trời góc phải trên
 const UNKNOWN := Color(0.17, 0.18, 0.20)
@@ -54,6 +64,7 @@ func is_open() -> bool:
 
 func toggle() -> void:
 	_open = not _open
+	toggled.emit(_open)
 	if _tween:
 		_tween.kill()
 	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -99,37 +110,98 @@ func _draw_board() -> void:
 	_board.draw_string_outline(NorseStyle.TITLE_FONT, Vector2(0, 52), "Túi hành trang", HORIZONTAL_ALIGNMENT_CENTER, SIZE.x, 36, 6, NorseStyle.SHADOW)
 	_board.draw_string(NorseStyle.TITLE_FONT, Vector2(0, 52), "Túi hành trang", HORIZONTAL_ALIGNMENT_CENTER, SIZE.x, 36, NorseStyle.GOLD_BRIGHT)
 	NorseStyle.draw_braid(_board, Vector2(middle, 74), 150, 6.0, NorseStyle.GOLD)
-	var half := middle - PAD * 1.5
+
+	var wear_x := PAD + MAT_W + COL_GAP
+	var food_x := wear_x + SIDE_W + COL_GAP
+	var food_w := SIZE.x - PAD - food_x
 	_heading("Vật liệu", Vector2(PAD, HEAD + 14))
-	_heading("Thức ăn", Vector2(middle + PAD * 0.5, HEAD + 14))
-	var materials := ItemCatalog.ORDER.filter(func(id: StringName) -> bool: return not ItemCatalog.find(id).quest)
-	for i in materials.size():
-		var item := ItemCatalog.find(materials[i])
-		_row(Rect2(PAD, HEAD + 28 + i * ROW, half, ROW), item.id, item.display_name, item.description, true)
-	for i in FoodCatalog.ORDER.size():
-		var food := FoodCatalog.find(FoodCatalog.ORDER[i])
-		_row(Rect2(middle + PAD * 0.5, HEAD + 28 + i * ROW * 0.8, half, ROW * 0.8), food.id, food.display_name, _boons(food), false)
-	_draw_epics(HEAD + 28 + 4 * ROW + 38)
-	NorseStyle.draw_centered(_board, Vector2(middle, SIZE.y - 16), "Tab hoặc Esc để đóng", 17, NorseStyle.BONE.darkened(0.3))
+	_heading("Đồ nghề & đồ mặc", Vector2(wear_x, HEAD + 14))
+	_heading("Thức ăn", Vector2(food_x, HEAD + 14))
+	var top := HEAD + 30.0
+	var bottom := SIZE.y - EPIC_TOP - 22.0
+	var mats := _materials()
+	if not mats.is_empty():
+		var cols := 2 if mats.size() > 1 else 1
+		var per_col := ceili(float(mats.size()) / float(cols))
+		var sub_w := (MAT_W - SUB_GAP * float(cols - 1)) / float(cols)
+		var stride := minf(ROW_M, (bottom - top) / float(per_col))
+		for i in mats.size():
+			var box := Rect2(PAD + (i / per_col) * (sub_w + SUB_GAP), top + (i % per_col) * stride, sub_w, stride - ROW_GAP)
+			_material_row(box, mats[i])
+	var wear := ItemCatalog.TOOLS + ItemCatalog.GEAR
+	if not wear.is_empty():
+		var stride := minf(ROW_S, (bottom - top) / float(wear.size()))
+		for i in wear.size():
+			var item := ItemCatalog.find(wear[i])
+			if item == null:
+				continue
+			_compact_row(Rect2(wear_x, top + i * stride, SIDE_W, stride - ROW_GAP), item.id, item.description)
+	var foods := FoodCatalog.ORDER
+	if not foods.is_empty():
+		var stride := minf(ROW_S, (bottom - top) / float(foods.size()))
+		for i in foods.size():
+			var food := FoodCatalog.find(foods[i])
+			if food == null:
+				continue
+			_compact_row(Rect2(food_x, top + i * stride, food_w, stride - ROW_GAP), food.id, _boons(food))
+	_draw_epics(SIZE.y - EPIC_TOP)
+	NorseStyle.draw_centered(_board, Vector2(middle, SIZE.y - 22), "Tab hoặc Esc để đóng", 17, NorseStyle.BONE.darkened(0.3))
+
+
+static func _materials() -> Array[StringName]:
+	var out: Array[StringName] = []
+	for id in ItemCatalog.MATERIALS + ItemCatalog.AMMO:
+		if ItemCatalog.find(id) != null:
+			out.append(id)
+	return out
 
 
 func _heading(text: String, at: Vector2) -> void:
 	_board.draw_string(NorseStyle.TITLE_FONT, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24, NorseStyle.GOLD)
 
 
-func _row(box: Rect2, id: StringName, title: String, detail: String, wrap: bool) -> void:
+func _material_row(box: Rect2, id: StringName) -> void:
+	var item := ItemCatalog.find(id)
+	if item == null:
+		return
 	var count: int = player.state.count_of(id)
-	var side := minf(BOX, box.size.y - 8.0)
+	var side := minf(CELL_M, box.size.y)
 	var cell := Rect2(box.position + Vector2(0, (box.size.y - side) * 0.5), Vector2(side, side))
 	_cell(cell, id, count > 0)
-	var x := cell.end.x + 16.0
+	var x := cell.end.x + 10.0
 	var wide := box.end.x - x
 	var bright := 1.0 if count > 0 else 0.5
-	var top := cell.position.y + (20.0 if wrap else 19.0)
-	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top), title, HORIZONTAL_ALIGNMENT_LEFT, -1, 23, Color(NorseStyle.BONE, bright))
-	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top), "×%d" % count, HORIZONTAL_ALIGNMENT_RIGHT, wide, 25, Color(NorseStyle.GOLD_BRIGHT, bright))
-	_board.draw_multiline_string(NorseStyle.BODY_FONT, Vector2(x, top + 21), detail, HORIZONTAL_ALIGNMENT_LEFT, wide, 16, 2 if wrap else 1,
+	var top := box.position.y
+	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top + 19), item.display_name, HORIZONTAL_ALIGNMENT_LEFT, wide - 52, 18,
+		Color(NorseStyle.BONE, bright))
+	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top + 19), "×%d" % count, HORIZONTAL_ALIGNMENT_RIGHT, wide, 18,
+		Color(NorseStyle.GOLD_BRIGHT, bright))
+	_board.draw_multiline_string(NorseStyle.BODY_FONT, Vector2(x, top + 36), item.description, HORIZONTAL_ALIGNMENT_LEFT, wide, 12, 2,
 		Color(NorseStyle.BONE.darkened(0.22), bright))
+
+
+func _compact_row(box: Rect2, id: StringName, detail: String) -> void:
+	var count := _shown_count(id)
+	var side := minf(CELL_S, box.size.y)
+	var cell := Rect2(box.position + Vector2(0, (box.size.y - side) * 0.5), Vector2(side, side))
+	_cell(cell, id, count > 0)
+	var x := cell.end.x + 9.0
+	var wide := box.end.x - x
+	var bright := 1.0 if count > 0 else 0.5
+	var top := box.position.y
+	var title := ItemCatalog.name_of(id)
+	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top + 17), _fit(NorseStyle.BODY_FONT, title, wide - 44, 17),
+		HORIZONTAL_ALIGNMENT_LEFT, wide - 44, 17, Color(NorseStyle.BONE, bright))
+	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top + 17), "×%d" % count, HORIZONTAL_ALIGNMENT_RIGHT, wide, 16,
+		Color(NorseStyle.GOLD_BRIGHT, bright))
+	_board.draw_string(NorseStyle.BODY_FONT, Vector2(x, top + 33), _fit(NorseStyle.BODY_FONT, detail, wide, 12),
+		HORIZONTAL_ALIGNMENT_LEFT, wide, 12, Color(NorseStyle.BONE.darkened(0.25), bright))
+
+
+## Rìu khởi đầu luôn thuộc về người chơi dù không nằm trong túi.
+func _shown_count(id: StringName) -> int:
+	var count: int = player.state.count_of(id)
+	return 1 if id == WeaponCatalog.BASE and count == 0 else count
 
 
 func _cell(cell: Rect2, id: StringName, owned: bool) -> void:
@@ -142,6 +214,8 @@ func _cell(cell: Rect2, id: StringName, owned: bool) -> void:
 func _draw_epics(y: float) -> void:
 	_heading("Vật sử thi", Vector2(PAD, y))
 	var epics := ItemCatalog.ORDER.filter(func(id: StringName) -> bool: return ItemCatalog.find(id).quest)
+	if epics.is_empty():
+		return
 	var wide := (SIZE.x - PAD * 2.0) / epics.size()
 	for i in epics.size():
 		var item := ItemCatalog.find(epics[i])
@@ -157,6 +231,16 @@ func _draw_epics(y: float) -> void:
 			item.color.lightened(0.25) if owned else Color(NorseStyle.BONE, 0.4))
 		if owned:
 			_board.draw_multiline_string(NorseStyle.BODY_FONT, Vector2(x, at.y + 38), item.description, HORIZONTAL_ALIGNMENT_LEFT, room, 15, 3, NorseStyle.BONE.darkened(0.22))
+
+
+## Cắt chữ một dòng theo bề rộng thật của font, thêm dấu ba chấm.
+static func _fit(font: Font, text: String, width: float, font_size: int) -> String:
+	if width <= 0.0 or font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x <= width:
+		return text
+	var cut := text
+	while cut.length() > 1 and font.get_string_size(cut + "…", HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > width:
+		cut = cut.left(cut.length() - 1)
+	return cut + "…"
 
 
 static func _boons(food: FoodDef) -> String:

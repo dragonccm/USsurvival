@@ -27,6 +27,7 @@ var _boss := BossBar.new()
 var _quest := QuestTracker.new()
 var _debug := DebugOverlay.new()
 var _pause := PauseMenu.new()
+var _building_on := false
 
 
 func _ready() -> void:
@@ -58,6 +59,7 @@ func _ready() -> void:
 	_quest.above = _debug
 	_quest.boss_bar = _boss
 	_quest.satchel = _satchel
+	_satchel.toggled.connect(_on_satchel)
 	_show_player_parts(false)
 
 
@@ -82,20 +84,25 @@ func bind(player: Player, state: WorldState, main: Node = null) -> void:
 
 ## Bảng xây nằm đúng chỗ dãy phép và bảng phím.
 func _on_building(on: bool) -> void:
-	_actions.visible = not on
-	_hint.visible = not on
+	_building_on = on
+	_actions.visible = not on and not _satchel.is_open()
+	_hint.visible = not on and not _satchel.is_open()
 	_prompt.position.y += -56.0 if on else 56.0
 
 
 func set_paused(paused: bool) -> void:
 	get_tree().paused = paused
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if paused else Input.MOUSE_MODE_CAPTURED
-	_hint.visible = not paused # menu có bảng phím riêng
+	_hint.visible = not paused and not _satchel.is_open() # menu có bảng phím riêng
 	if paused:
 		_pause.open()
 	else:
 		_pause.close()
 
+
+func _on_satchel(on: bool) -> void:
+	_hint.visible = not on and not _building_on and not get_tree().paused
+	_actions.visible = not on and not _building_on and not get_tree().paused
 
 func toggle_debug() -> void:
 	_debug.visible = not _debug.visible

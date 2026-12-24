@@ -135,4 +135,5 @@ func _draw() -> void:
 			15, NorseStyle.GOLD_BRIGHT if on else NorseStyle.BONE)
 	var held := ItemCatalog.find(player.state.tool)
 	NorseStyle.draw_centered(self, center + Vector2(0, 7), held.display_name if held else "Rìu", 21, NorseStyle.GOLD_BRIGHT)
-	NorseStyle.draw_centered(self, Vector2(center.x, center.y + RADIUS + 34), "Nhả X để cầm", 17, NorseStyle.BONE.darkened(0.2))
+	var hint_y := maxf(RADIUS + 38.0, PICK + SLOT * 0.5 + 52.0)
+	NorseStyle.draw_centered(self, Vector2(center.x, center.y + hint_y), "Nhả X để cầm", 17, NorseStyle.BONE.darkened(0.2))
