@@ -36,9 +36,23 @@ Người chơi yêu cầu chủ đề Cửu Giới. Midgard là đảo đang có
 
 Mỗi boss phải có đòn riêng và cách đánh riêng, không đổi màu boss cũ.
 
-## Trạng thái (24/12/2026)
-- Đợt 1 (LAND, PHYSICS, CRAFT, LIFE) đã xong trên đĩa: năm vùng đất với pack cây/thú riêng (15 kiểu bầy), đào/đắp bằng xẻng, dấu đất đào và cháy lan, gợn nước và cỏ bị đè, bảng chế tạo + trạm + đồ mặc, vòng chọn đồ nghề.
-- Vật liệu mới có nguồn: lông/thịt/da/tuyến độc từ thú, sợi/quả/feather từ cây bụi, quặng sắt/đất sét/than hồng từ đào và đá núi lửa.
-- Đã chạy lại các bộ kiểm thử LAND/PHYSICS/CRAFT/LIFE (scatter, guards, harvest, wildlife, building, survival, combat, player, audio, boss, creatures, magic, saga): đạt. `tests/wildlife_suite.gd` cập nhật kỳ vọng từ 4 kiểu bầy cũ lên đủ `Wildlife.PACKS`.
-- Smoke cảnh main headless: đạt (vào cảnh, cầm xẻng, đào/đắp đất, dấu đất + vết cháy, chế tạo xẻng, mở/đóng bảng chế tạo, vòng chọn đồ nghề).
-- Việc tiếp: chơi thử có màn hình để chỉnh cảm giác xẻng/cuốc, cân lại giá chế tạo và kiểm tra mô hình đạo cụ đã đặt đúng tay.
+## Tiến độ (24/12/2026)
+
+### Đã xong
+| Hạng mục | Trạng thái | Ghi chú |
+|---|---|---|
+| Midgard nền | Xong | Đảo tất định theo seed, 8 biome trong `data/biomes`, thời tiết/ngày đêm/cực quang, lưu và hồi sinh tại trại. |
+| LAND | Xong | `IslandGenerator` có 3 vùng đất: đảo gốc, đầm Myrkmýrr (`swamp`) và rìa Múspell (`desert`, gồm thảo nguyên khô/sand/oasis/ember); cây, đá, thú xếp theo từng vùng. |
+| LIFE | Xong | 18 loài trong `data/animals`, 15 kiểu bầy trong `Wildlife.PACKS`, đàn hiền/đàn săn mồi, chim và bướm nền; thú rơi da/thịt/cá/tuyến độc/máu troll/bụi hồn. |
+| PHYSICS | Xong | Xẻng đào/đắp (`Digger`, `DugSoil`, `World.dig`), đất lở và độ sâu giới hạn, khoá chân nhà/rễ cây; `GroundMarks` + `ScorchMap` cho dấu đào, vết cháy lan, tàn lửa và hồi đất; `GpuField` cho gợn nước và cỏ bị đè. |
+| CRAFT | Xong | 29 công thức, 6 nhóm, 5 trạm + tay không, 8 đồ nghề, 6 trang bị, 38 vật phẩm và 14 món ăn; vật liệu mới đều có nguồn từ đào, đá, cây và thú; xếp mẻ ở trạm và tự mặc đồ chế ra. |
+| UI | Xong | Túi đồ 3 cột cho đủ vật liệu/đồ nghề/thức ăn/sử thi, tự ẩn HUD khi mở; bảng chế tạo, vòng chọn đồ nghề, biểu tượng riêng cho toàn bộ món; đã sửa chồng chữ, đè nhãn và lỗi tam giác biểu tượng. |
+| Kiểm thử | Xong | 13 bộ kiểm thử đạt (scatter, guards, harvest, wildlife, building, survival, combat, player, audio, boss, creatures, magic, saga); smoke cảnh `main` headless và ảnh chụp GPU túi đồ/chế tạo/vòng đồ nghề đều đạt. `tests/wildlife_suite.gd` đã kiểm tra đủ `Wildlife.PACKS`. |
+| Cửu Giới: hạ tầng đổi cõi | Chưa | Chưa có `WorldState` riêng từng cõi, cổng Bifröst, màn hình chuyển cõi hay `WorldState` nhiều đảo. |
+| 8 cõi còn lại | Chưa | Mới có khung thiết kế; Muspelheim và Niflheim là hai cõi làm trước để thử hạ tầng. |
+
+### Việc tiếp theo
+1. Chơi thử có màn hình để chỉnh cảm giác xẻng/cuốc, cân lại giá chế tạo và kiểm tra đạo cụ gắn đúng tay.
+2. Làm nền tảng Cửu Giới: cổng Bifröst, chuyển cõi, lưu riêng từng cõi và màn hình chuyển cõi.
+3. Hoàn chỉnh Muspelheim và Niflheim: cảnh, sinh vật, quái, boss riêng, vật liệu, nhạc và lời saga.
+4. Làm tiếp Jotunheim, Alfheim, Svartalfheim, rồi Vanaheim, Helheim và cuối cùng là Asgard với Fenrir.

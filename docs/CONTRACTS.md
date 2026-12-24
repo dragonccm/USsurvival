@@ -1,8 +1,18 @@
-# Hợp đồng giữa các mô-đun (Giai đoạn 1)
+# Hợp đồng giữa các mô-đun
 
 Quy ước: 1 đơn vị = 1 m, Y lên, mặt biển y = 0, model quay mặt về **-Z** trong Godot, gốc toạ độ ở chân.
 Code Godot 4.8 GDScript có kiểu tĩnh; chú thích ngắn bằng tiếng Việt. Dữ liệu cân bằng nằm trong `data/**/*.tres`.
 Lớp vật lý: 1 world, 2 player, 3 creatures, 4 props, 5 projectiles.
+
+## Trạng thái các giai đoạn (24/12/2026)
+| Giai đoạn | Nội dung | Trạng thái |
+|---|---|---|
+| 1 | Thế giới, nhân vật, camera, HUD, asset nền | Xong |
+| 2 | Sinh tồn, chiến đấu, phép thuật, quái, trại | Xong |
+| 3 | Saga, chặt cây, dựng nhà, rune, boss Hrímnir | Xong |
+| 4 | CRAFT: chế tạo, đồ nghề, đồ mặc, vật liệu mới | Xong |
+| 5 | LIVING WORLD: LAND, PHYSICS, LIFE, UI | Xong |
+| 6 | Cửu Giới: Bifröst, lưu riêng từng cõi, 8 cõi | Chưa bắt đầu |
 
 ## A. Asset — `tools/blender/`, `assets/`
 `tools/blender/build_all.py` chạy headless, tái lập được, xuất `.glb` vào `assets/models/`:
@@ -192,3 +202,33 @@ Saga.{setup(main), step(), current(), targets(), is_after(id), shrines, volva, c
 - `Player.tool_worker: Callable` — `(player: Player, weapon: WeaponDef) -> bool`: ai làm việc với đất (PHYSICS) gán vào đây. Được gọi đúng lúc lưỡi chạm đích, khi nhát vung không trúng kẻ địch và không trúng cây đá; trả về true nếu có tác dụng (khựng đòn, rung camera).
 - `HarvestRules.RULES[...]` nhận thêm khoá `"needs": &"mine"` (chỉ cuốc chim đập được) và `"extra": {id: xác_suất}`; `WeaponDef.fell_power/mine_power` nhân số nhát.
 - `PlayerState.{tool, worn, belt, tools(), hold(id), wear(id), take_off(slot), modifier(key), resistances(), warmth(), gear_changed}`. Hiệu ứng lên người chơi hãy hỏi `state.modifier(&"move_speed")` thay cho `state.status.multiplier`.
+
+---
+# Giai đoạn 5 — LIVING WORLD: LAND, PHYSICS, LIFE, UI (đã xong)
+
+## LAND — `src/world`, `data/biomes`, `data/animals`
+- `IslandGenerator.land_at(x, z) -> StringName`: `&"island"`, `&"swamp"` (Myrkmýrr) hoặc `&"desert"` (rìa Múspell, gồm cả thảo nguyên khô).
+- 8 biome trong `data/biomes`: `forest`, `meadow`, `highland`, `steppe`, `swamp`, `sand`, `oasis`, `ember`; scatter và âm thanh/màu đất chọn theo biome và lớp `land_weights()`.
+- Thú rừng dùng 15 kiểu bầy trong `Wildlife.PACKS` và 18 định nghĩa trong `data/animals`; `WildlifePlanner.plan()` tất định theo seed và tránh trại, tàn tích, chốn linh thiêng.
+- Mọi thay đổi địa hình do người chơi ghi vào `WorldState.dug` và `WorldState.scorched`; `WorldState` là dữ liệu thuần JSON để lưu.
+
+## PHYSICS — `src/nature`, `shaders/nature_*`
+- `World.dig(at, radius, depth) -> {refusal: String, moved: float}`: đào khi `depth > 0`, đắp khi `depth < 0`; chỉ gọi được qua `Nature.digger` đã setup.
+- `Digger.refusal(at, radius, depth)`, `Digger.strike(player, fill)`, `Digger.lock(at, radius)`; khoá đất quanh rễ cây, chân mảnh nhà và chốn linh thiêng.
+- `DugSoil.stroke()` là phần dữ liệu: lưới 1 m, độ lệch tối đa `DEEPEST`/`HIGHEST`, tự lở theo `SLUMP`. Mỗi chunk nhận bản chụp qua `ChunkJob.dug`.
+- `Nature.setup(world, state, building)`, `Nature.set_player(player)` nối `player.tool_worker` cho đồ nghề có `job == &"dig"`.
+- `Nature.burn(at, radius)` và `Events.ground_scorched` ghi `state.scorched`; `ScorchMap.amount()` quyết định vết cháy phai dần theo ngày.
+- `GroundMarks.{set_dug, set_scorch, set_heat, value}` giữ `nature_map`; `GpuField.step()` cập nhật `trample_map` (cỏ bị đè) và `ripple_map` (gợn nước). Hai map này là shader global khai báo ở `project.godot`.
+- `Events.ground_scorched` và `Events.day_started` là tín hiệu nối giữa lửa/ngày và `Nature`; không node nào tự ý sửa shader global ngoài `Nature`/`GroundMarks`.
+
+## LIFE — `src/wildlife`, `src/harvest`
+- Thú có `Animal`/`AnimalPack`/`PackDef`; mỗi loài khai báo `drops` và hành vi trong `data/animals/<id>.tres`.
+- Quy tắc chặt/đập nằm trong `HarvestRules.RULES`: `extra` là xác suất vật liệu phụ (sợi, quả, lông, đất sét, than hồng…); `resin` là xác suất nhựa thông. Nhặt đồ vẫn đi qua `Pickup.drop()`.
+- Vật liệu thô mới: `fiber`, `hide`, `feather`, `clay`, `dirt`, `charcoal`, `rope`, `leather`, `iron_ore`, `iron_ingot`, `ember_shard`, `fish_raw`, `venom_gland`, `troll_blood`, `spirit_dust`; đều phải có trong `ItemCatalog.ORDER` trước khi rơi vào thế giới.
+
+## CRAFT/UI — `src/crafting`, `src/ui`, `data/recipes`, `data/pieces`
+- `RecipeCatalog.find(id)`, `RecipeCatalog.all()`, `RecipeCatalog.is_slow(recipe)`; 29 công thức, 6 nhóm, trạm: tay không, `workbench`, `forge`, `tannery`, `hearth`, `cauldron`.
+- `Crafting.{setup, station_near, stations_near, refusal, start, stop_hand, queue_of, done_at, collect}`; món nhanh nằm ở `hand`, món trạm xếp hàng trong `station`.
+- `SatchelPanel` chỉ đọc `PlayerState`; nhận `toggled(on)` để `Hud` ẩn/hiện bảng phím và thanh hành động. `ToolWheel` phát `local_input.ask_tool()` qua `Player`; `CraftPanel` tạm dừng cây khi mở.
+- `NorseIcons.draw(item, id, center, radius, tint)` phải có nhánh cho mọi `icon` của `data/items` và `data/foods`; icon mới không được rơi vào hình rune mặc định.
+- Mọi UI đọc số liệu qua `PlayerState.count_of()`/`can_afford()`; riêng `WeaponCatalog.BASE` (`axe`) luôn hiển thị như đang có 1 dù không nằm trong túi.
